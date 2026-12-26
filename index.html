@@ -1,446 +1,160 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101214">
-  <meta name="description" content="Muhammad Farhan — ICS student and aspiring software developer from Pakistan. Explore machine learning, full-stack, POS, and 3D game development projects.">
-  <meta property="og:title" content="Muhammad Farhan — Developer Portfolio">
-  <meta property="og:description" content="A student developer building practical digital products and learning in public.">
-  <meta property="og:image" content="https://mf2363759-spec.github.io/assets/farhan-profile.webp">
-  <meta property="og:type" content="website">
-  <title>Muhammad Farhan — Developer Portfolio</title>
-  <style>
-    :root{
-      --bg:#101214;--paper:#f3f1ea;--panel:#191d20;--panel2:#202529;--ink:#f5f3ed;
-      --dark:#171a1c;--muted:#a5aaa8;--muted2:#737b7b;--line:rgba(241,241,233,.16);
-      --line-dark:rgba(23,26,28,.16);--blue:#839cff;--lime:#d7f36a;--orange:#f2a873;
-      --max:1320px;--ease:cubic-bezier(.22,.75,.25,1)
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:86px}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
-    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:8.333333% 100%,100% 58px;opacity:.65;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
-    img{max-width:100%;display:block}
-    .wrap{width:min(var(--max),calc(100% - 52px));margin:auto}
-    .mono{font-family:"Courier New",monospace;letter-spacing:.09em;text-transform:uppercase}
-    .muted{color:var(--muted)}
-    .topbar{position:sticky;top:0;z-index:30;background:rgba(16,18,20,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-    .brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:-.04em}
-    .brand-symbol{width:38px;height:38px;display:grid;place-items:center;background:var(--paper);color:var(--dark);font-weight:950;font-size:13px;letter-spacing:-.1em}
-    .brand small{display:block;color:#929a98;font:8px "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;margin-top:2px}
-    .navlinks{display:flex;align-items:center;gap:27px;color:#c5c7c1;font:10px "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase}
-    .navlinks a{transition:color .2s}.navlinks a:hover{color:var(--lime)}
-    .nav-cta{border:1px solid rgba(243,241,234,.45);padding:11px 15px;font:10px "Courier New",monospace;text-transform:uppercase;letter-spacing:.07em;transition:.2s}
-    .nav-cta:hover{background:var(--lime);border-color:var(--lime);color:var(--dark)}
-    .menu{display:none;background:none;color:var(--ink);border:1px solid var(--line);padding:9px 12px;font:11px "Courier New",monospace}
-    .hero{padding:54px 0 48px}
-    .hero-meta{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 0 15px;border-bottom:1px solid var(--line);color:#9ca4a0;font:9px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:42px;align-items:stretch;padding-top:30px}
-    .hero-copy{display:flex;flex-direction:column;justify-content:space-between;min-height:570px}
-    .hero-eyebrow{display:flex;align-items:center;gap:10px;color:var(--lime);font:10px "Courier New",monospace;letter-spacing:.17em;text-transform:uppercase}
-    .hero-eyebrow:before{content:"";width:29px;height:1px;background:var(--lime)}
-    h1{margin:25px 0 24px;font-size:clamp(58px,8.8vw,122px);font-weight:900;line-height:.82;letter-spacing:-.095em;text-transform:uppercase}
-    h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(245,243,237,.72)}
-    h1 .blue{color:var(--blue)}
-    .hero-description{max-width:560px;color:#c1c5bf;font-size:14px;line-height:1.9}
-    .hero-description strong{color:var(--ink)}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-    .button{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;background:var(--paper);color:var(--dark);font:10px "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;transition:transform .2s,background .2s}
-    .button:hover{transform:translateY(-3px);background:var(--lime)}
-    .button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
-    .button.secondary:hover{background:var(--paper);color:var(--dark)}
-    .hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-top:30px;padding-top:17px;border-top:1px solid var(--line)}
-    .hero-bottom small{display:block;color:#85908b;font:8px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
-    .hero-bottom strong{display:block;margin-top:5px;font-size:12px}
-    .hero-social{display:flex;gap:14px;color:#aeb7b0;font:9px "Courier New",monospace;text-transform:uppercase}
-    .hero-social a:hover{color:var(--lime)}
-    .portrait-wrap{position:relative;min-height:570px;border:1px solid rgba(243,241,234,.2);background:#1a2020;overflow:hidden}
-    .portrait-wrap:before{content:"MF / 01";position:absolute;z-index:2;top:15px;left:16px;color:white;font:9px "Courier New",monospace;letter-spacing:.14em}
-    .portrait-wrap:after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(10,12,13,.08) 30%,rgba(10,12,13,.82) 100%);pointer-events:none}
-    .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 37%}
-    .portrait-caption{position:absolute;z-index:3;left:24px;right:24px;bottom:20px;display:flex;align-items:end;justify-content:space-between;gap:15px}
-    .portrait-caption span{display:block;color:var(--lime);font:8px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
-    .portrait-caption strong{display:block;margin-top:6px;font-size:27px;line-height:1;letter-spacing:-.06em}
-    .portrait-caption small{max-width:130px;color:#d0d4ce;text-align:right;font:8px "Courier New",monospace;line-height:1.6}
-    .portrait-index{position:absolute;z-index:2;right:14px;top:14px;padding:8px 10px;border:1px solid rgba(255,255,255,.4);background:rgba(12,14,15,.45);color:#fff;font:8px "Courier New",monospace;letter-spacing:.1em}
-    .ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--lime);color:#171a15}
-    .ticker-track{display:flex;width:max-content;gap:30px;padding:12px 0;animation:marquee 30s linear infinite;font:10px "Courier New",monospace;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-    .ticker-track span:after{content:"✳";padding-left:30px}
-    @keyframes marquee{to{transform:translateX(-50%)}}
-    .section{padding:88px 0}
-    .section.paper{background:var(--paper);color:var(--dark)}
-    .section-head{display:grid;grid-template-columns:110px 1fr minmax(220px,330px);gap:24px;align-items:end;margin-bottom:34px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-    .paper .section-head{border-color:var(--line-dark)}
-    .section-number{color:var(--blue);font:10px "Courier New",monospace;letter-spacing:.14em}
-    .paper .section-number{color:#3c5fe0}
-    .section-kicker{margin-bottom:9px;color:var(--blue);font:9px "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase}
-    .paper .section-kicker{color:#3c5fe0}
-    .section-title{margin:0;font-size:clamp(34px,5vw,62px);line-height:.92;letter-spacing:-.075em;text-transform:uppercase;font-weight:900}
-    .section-intro{margin:0;color:var(--muted);font-size:11px;line-height:1.85}
-    .paper .section-intro{color:#626762}
-    .about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
-    .about-statement{padding:30px;border:1px solid var(--line);background:var(--panel);min-height:260px}
-    .about-statement .big-quote{margin:0 0 20px;font-size:clamp(26px,3.6vw,46px);line-height:1.08;letter-spacing:-.06em;font-weight:800;text-transform:uppercase}
-    .about-statement .big-quote span{color:var(--lime)}
-    .about-statement p{max-width:690px;margin:0;color:#aeb7b0;font-size:12px;line-height:1.95}
-    .about-statement p+p{margin-top:12px}
-    .facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-    .fact{display:flex;flex-direction:column;justify-content:space-between;min-height:128px;padding:17px;background:var(--bg)}
-    .fact small{color:#87928c;font:8px "Courier New",monospace;letter-spacing:.13em;text-transform:uppercase}
-    .fact strong{font-size:17px;line-height:1.15;letter-spacing:-.045em}
-    .fact em{color:var(--lime);font-style:normal;font-size:9px}
-    .projects{display:grid;gap:18px}
-    .project{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);border:1px solid var(--line-dark);background:#fff;min-height:360px}
-    .project:nth-child(even){grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr)}
-    .project:nth-child(even) .project-art{order:2}
-    .project-art{position:relative;min-height:360px;overflow:hidden;background:#151b20}
-    .project-art.churn{background:radial-gradient(circle at 80% 12%,rgba(180,216,116,.23),transparent 32%),linear-gradient(145deg,#17231d,#0c1210)}
-    .project-art.college{background:radial-gradient(circle at 75% 15%,rgba(113,147,246,.2),transparent 38%),linear-gradient(145deg,#192331,#10151d)}
-    .project-art.revora{background:radial-gradient(circle at 50% 5%,rgba(235,150,84,.3),transparent 44%),linear-gradient(180deg,#253333,#121717)}
-    .project-art.pos{background:radial-gradient(circle at 80% 15%,rgba(100,201,158,.2),transparent 36%),linear-gradient(145deg,#1c2b25,#111715)}
-    .art-label{position:absolute;top:17px;left:18px;z-index:3;color:rgba(255,255,255,.7);font:8px "Courier New",monospace;letter-spacing:.15em;text-transform:uppercase}
-    .art-number{position:absolute;right:18px;top:14px;color:rgba(255,255,255,.13);font-size:56px;font-weight:900;letter-spacing:-.1em}
-    .dash-ui{position:absolute;left:8%;right:8%;top:24%;bottom:13%;padding:17px;border:1px solid rgba(255,255,255,.16);background:rgba(7,13,10,.84);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-    .dash-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:13px;color:#eef4ed;font-size:9px;font-weight:800}
-    .dash-top span:last-child{color:#c9ef86;font:7px "Courier New",monospace}
-    .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-    .dash-stat{padding:10px 8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035)}
-    .dash-stat small{display:block;color:#a1afa3;font:7px "Courier New",monospace}
-    .dash-stat b{display:block;margin-top:6px;color:#fff;font-size:20px;letter-spacing:-.06em}
-    .dash-stat .lime{color:var(--lime)}
-    .bar-chart{display:flex;align-items:end;gap:7px;height:92px;margin-top:10px;padding:11px;border:1px solid rgba(255,255,255,.1)}
-    .bar-chart i{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#d5f58b,#61945b)}
-    .college-ui{position:absolute;left:7%;right:7%;top:22%;bottom:11%;display:grid;grid-template-columns:23% 1fr;gap:8px;padding:12px;border:1px solid rgba(255,255,255,.16);background:rgba(10,15,22,.88);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-    .college-sidebar{padding:10px;background:#253449}
-    .college-sidebar b{display:block;color:#fff;font-size:8px;margin-bottom:18px}
-    .college-sidebar i{display:block;height:5px;margin:11px 0;background:rgba(255,255,255,.22);border-radius:4px}
-    .college-main{padding:5px}
-    .college-title{margin-bottom:10px;color:#fff;font-size:10px;font-weight:800}
-    .college-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-    .college-cards span{height:38px;padding:6px;border:1px solid rgba(255,255,255,.12);color:#b7c5d7;font-size:6px}
-    .college-table{margin-top:8px;padding:8px;border:1px solid rgba(255,255,255,.1)}
-    .college-table i{display:block;height:9px;margin:6px 0;border-radius:3px;background:rgba(255,255,255,.09)}
-    .road-scene{position:absolute;inset:0}
-    .road{position:absolute;left:50%;bottom:-7%;width:75%;height:80%;transform:translateX(-50%);background:linear-gradient(90deg,#27312e,#505953 48%,#232c29);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
-    .road:before,.road:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:rgba(255,255,255,.45)}
-    .road:before{left:40%}.road:after{right:40%}
-    .road-center{position:absolute;left:50%;top:55%;width:4px;height:44px;transform:translateX(-50%);background:#e9e6d7;box-shadow:0 54px 0 #e9e6d7,0 108px 0 #e9e6d7}
-    .game-car{position:absolute;z-index:2;left:50%;bottom:10%;width:105px;height:49px;transform:translateX(-50%);border:2px solid #eab88a;border-radius:29px 29px 16px 16px;background:linear-gradient(130deg,#db9561,#8b4534);box-shadow:0 14px 28px rgba(0,0,0,.5)}
-    .game-car:before{content:"";position:absolute;left:22px;right:22px;top:-16px;height:25px;border:2px solid #eab88a;border-bottom:0;border-radius:27px 27px 0 0;background:linear-gradient(120deg,#425d5a,#172320)}
-    .wheel{position:absolute;bottom:-5px;width:20px;height:13px;border-radius:4px;background:#090b0b;border:1px solid #65706a}.wheel.l{left:11px}.wheel.r{right:11px}
-    .game-hud{position:absolute;z-index:3;top:18%;left:10%;right:10%;display:flex;justify-content:space-between;color:#fff;font:8px "Courier New",monospace;letter-spacing:.13em}
-    .pos-ui{position:absolute;left:7%;right:7%;top:22%;bottom:11%;display:grid;grid-template-columns:1.2fr .8fr;gap:9px;padding:13px;border:1px solid rgba(255,255,255,.16);background:rgba(8,15,12,.88);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-    .pos-products{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-    .pos-product{padding:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035)}
-    .pos-product i{display:block;width:24px;height:23px;margin-bottom:8px;border-radius:5px;background:rgba(139,216,176,.2)}
-    .pos-product b{color:#e7eee8;font-size:7px}
-    .pos-cart{padding:9px;border:1px solid rgba(255,255,255,.12)}
-    .pos-cart b{display:block;margin-bottom:13px;color:#eaf2ea;font-size:8px}
-    .pos-cart i{display:block;height:6px;margin:9px 0;border-radius:4px;background:rgba(255,255,255,.13)}
-    .pos-total{margin-top:24px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);color:var(--lime);font-size:12px;font-weight:900}
-    .project-info{display:flex;flex-direction:column;justify-content:center;padding:32px 34px}
-    .project-info .meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:22px;color:#6a7370;font:8px "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase}
-    .project-info h3{margin:0 0 11px;font-size:clamp(28px,3vw,42px);line-height:.98;letter-spacing:-.075em;text-transform:uppercase}
-    .project-info .sub{margin:0 0 17px;color:#3c5fe0;font:9px "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase}
-    .project-info p{margin:0;color:#555e5a;font-size:11px;line-height:1.85}
-    .project-details{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:19px;padding-top:15px;border-top:1px solid var(--line-dark)}
-    .project-details small{display:block;margin-bottom:6px;color:#68716d;font:8px "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase}
-    .project-details span{display:block;color:#242a27;font-size:10px;line-height:1.65}
-    .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-    .project-tags span{padding:5px 7px;background:#eeede7;color:#47504b;font:8px "Courier New",monospace}
-    .project-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line-dark);color:#68716d;font:8px "Courier New",monospace;text-transform:uppercase}
-    .project-foot a{color:#334fc2;font-weight:800}
-    .project-foot a:hover{text-decoration:underline}
-    .skills-layout{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-    .skill-group{padding:22px;background:var(--bg);min-height:145px}
-    .skill-group small{display:block;margin-bottom:12px;color:var(--lime);font:8px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
-    .skill-group h3{margin:0 0 11px;font-size:15px;letter-spacing:-.03em}
-    .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
-    .skill-tags span{padding:5px 7px;border:1px solid var(--line);color:#bcc5bd;font-size:9px}
-    .learning-note{margin-top:14px;padding:15px 18px;border-left:2px solid var(--lime);background:rgba(215,243,106,.06);color:#aeb9ae;font-size:10px}
-    .journey-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .journey-card{display:grid;grid-template-columns:50px 1fr;gap:14px;padding:20px;border:1px solid var(--line);background:var(--panel)}
-    .journey-id{color:var(--blue);font:10px "Courier New",monospace}
-    .journey-card small{display:block;margin-bottom:5px;color:#98a39b;font:8px "Courier New",monospace;letter-spacing:.13em;text-transform:uppercase}
-    .journey-card h3{margin:0 0 6px;font-size:14px;letter-spacing:-.03em}
-    .journey-card p{margin:0;color:#9da9a0;font-size:10px;line-height:1.8}
-    .contact{padding:88px 0 70px;background:var(--lime);color:#161a13}
-    .contact-head{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:end;padding-bottom:30px;border-bottom:1px solid rgba(19,24,15,.3)}
-    .contact-head small{display:block;margin-bottom:12px;font:9px "Courier New",monospace;letter-spacing:.17em;text-transform:uppercase}
-    .contact-head h2{max-width:800px;margin:0;font-size:clamp(54px,9vw,112px);line-height:.8;letter-spacing:-.1em;text-transform:uppercase;font-weight:950}
-    .contact-head p{margin:0;color:#394332;font-size:11px;line-height:1.8}
-    .contact-links{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:1px;background:rgba(19,24,15,.3);border:1px solid rgba(19,24,15,.3)}
-    .contact-link{min-height:100px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:var(--lime);transition:background .2s}
-    .contact-link:hover{background:#e5ff91}
-    .contact-link small{font:8px "Courier New",monospace;letter-spacing:.13em;text-transform:uppercase}
-    .contact-link strong{font-size:14px;letter-spacing:-.04em}
-    .contact-link span{font-size:10px;color:#536047}
-    footer{padding:19px 0;background:var(--bg);color:#87918a;font:8px "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase}
-    .footer-row{display:flex;justify-content:space-between;gap:15px}
-    .footer-row strong{color:#e7eae2}
-    .toplink{color:var(--lime)}
-    @media(max-width:920px){
-      .hero-grid{grid-template-columns:1fr .8fr;gap:24px}.hero-copy{min-height:520px}.portrait-wrap{min-height:520px}
-      .section-head{grid-template-columns:70px 1fr}.section-intro{grid-column:2}
-      .project-info{padding:24px}.project-art{min-height:335px}
-    }
-    @media(max-width:700px){
-      .wrap{width:calc(100% - 32px)}.nav{height:66px}.menu{display:block}
-      .navlinks{position:absolute;top:66px;left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px;background:#171b1d;border:1px solid var(--line)}
-      .navlinks.open{display:flex}.navlinks a{padding:12px}
-      .nav-cta{display:none}
-      .hero{padding:34px 0}.hero-meta{font-size:7px}.hero-grid{grid-template-columns:1fr;gap:22px}
-      .hero-copy{min-height:initial}.hero h1{font-size:clamp(57px,14vw,92px);margin:22px 0}.hero-bottom{margin-top:25px}
-      .portrait-wrap{min-height:490px;max-height:620px}.portrait{object-position:center 32%}
-      .section{padding:62px 0}.section-head{grid-template-columns:52px 1fr;gap:13px}.section-title{font-size:clamp(34px,8vw,54px)}.section-intro{grid-column:2}
-      .about-grid{grid-template-columns:1fr}.project{grid-template-columns:1fr!important}.project:nth-child(even) .project-art{order:0}
-      .project-art{min-height:290px}.project-info{padding:22px}.skills-layout{grid-template-columns:1fr 1fr}
-      .contact-head{grid-template-columns:1fr}.contact-head h2{font-size:clamp(58px,14vw,92px)}
-      .contact-links{grid-template-columns:1fr 1fr}
-    }
-    @media(max-width:430px){
-      .hero-social{gap:9px;font-size:8px}.hero-actions .button{flex:1;justify-content:center;padding:12px 9px}
-      .portrait-wrap{min-height:420px}.facts-grid{grid-template-columns:1fr 1fr}.fact{min-height:110px;padding:13px}.fact strong{font-size:14px}
-      .project-art{min-height:250px}.project-info{padding:18px}.project-details{grid-template-columns:1fr}
-      .skills-layout{grid-template-columns:1fr}.journey-grid{grid-template-columns:1fr}
-      .contact-links{grid-template-columns:1fr 1fr}.contact-link{min-height:86px;padding:12px}.footer-row{flex-direction:column}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}*,*:before,*:after{transition-duration:.01ms!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<meta name="description" content="Muhammad Farhan — ICS student and aspiring software developer. Explore software, data, machine learning, business applications and 3D game projects.">
+<meta property="og:title" content="Muhammad Farhan | Developer Portfolio">
+<meta property="og:description" content="Student developer. Practical projects. Continuous progress.">
+<meta property="og:image" content="https://mf2363759-spec.github.io/assets/farhan-profile.webp">
+<meta property="og:type" content="website">
+<title>Muhammad Farhan — Student Developer</title>
+<style>
+:root{--bg:#f6f7f2;--white:#fff;--ink:#17231c;--green:#214f3a;--lime:#c7e88a;--soft:#eaf0e7;--muted:#68746b;--line:#e1e7df;--dark:#12251b;--max:1200px;--shadow:0 20px 55px rgba(22,50,34,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid #80a95b;outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:currentColor}
+.header{position:sticky;top:0;z-index:20;background:rgba(246,247,242,.9);backdrop-filter:blur(15px);border-bottom:1px solid rgba(225,231,223,.8)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:850;letter-spacing:-.04em}.brand-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--green);color:#fff;font-weight:900;font-size:12px}.brand small{display:block;margin-top:-2px;color:var(--muted);font-size:8px;letter-spacing:.13em;text-transform:uppercase}.navlinks{display:flex;align-items:center;gap:25px;color:#58665c;font-size:11px;font-weight:750}.navlinks a:hover{color:var(--green)}.nav-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:11px;font-weight:800;transition:.2s}.nav-button:hover,.btn:hover{transform:translateY(-2px);background:#173a29}.btn-light{background:transparent;color:var(--green);border-color:#cbd7ca}.btn-light:hover{background:var(--soft);color:var(--green);border-color:var(--green)}.menu{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit}
+.hero{padding:72px 0 55px}.hero-grid{display:grid;grid-template-columns:1.07fr .93fr;gap:62px;align-items:center}.hero-copy h1{max-width:700px;margin:19px 0 18px;font-size:clamp(52px,7.3vw,86px);line-height:.97;letter-spacing:-.075em;font-weight:850}.hero-copy h1 span{color:var(--green)}.hero-text{max-width:570px;color:var(--muted);font-size:14px;line-height:1.9}.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:27px;color:#718076;font-size:10px}.meta-dot{display:inline-flex;align-items:center;gap:7px}.meta-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:#79a95b}
+.photo-stage{position:relative;max-width:485px;margin-left:auto;padding:0 18px 22px 0}.photo-card{position:relative;height:560px;overflow:hidden;border-radius:25px;background:#e2e2d5;box-shadow:var(--shadow)}.photo-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 39%}.photo-card:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(180deg,transparent,rgba(9,24,16,.65))}.photo-label{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;color:#fff}.photo-label small{display:block;color:#d4ecad;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.photo-label strong{display:block;margin-top:5px;font-size:27px;line-height:1.1;letter-spacing:-.05em}.photo-note{position:absolute;z-index:3;left:-22px;top:42px;padding:13px 16px;border-radius:13px;background:#fff;box-shadow:var(--shadow);font-size:10px;font-weight:800}.photo-note span{display:block;margin-top:2px;color:var(--muted);font-size:8px;font-weight:600}.photo-badge{position:absolute;z-index:3;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:13px 16px;border:1px solid #d7e4d2;border-radius:14px;background:#fafff4;box-shadow:var(--shadow)}.badge-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--lime);color:var(--green);font-weight:900}.photo-badge b{display:block;font-size:10px}.photo-badge small{display:block;color:var(--muted);font-size:8px}
+.tech-band{padding:22px 0;background:#fff;border-block:1px solid var(--line)}.tech-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}.tech-label{flex:none;color:#849087;font-size:9px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.tech-list{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;flex-wrap:wrap}.tech-pill{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:#536358;background:#fbfcf9;font-size:10px;font-weight:750}
+.section{padding:82px 0}.section-white{background:#fff;border-block:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.section-head h2{margin:9px 0 0;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.065em}.section-intro{max-width:410px;margin:0;color:var(--muted);font-size:12px;line-height:1.85}.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}.about-copy{padding:30px;border-radius:20px;background:var(--dark);color:#fff}.about-copy h3{max-width:600px;margin:0 0 15px;font-size:clamp(25px,3vw,38px);line-height:1.12;letter-spacing:-.055em}.about-copy h3 span{color:var(--lime)}.about-copy p{max-width:630px;margin:0;color:#c0ccc3;font-size:12px;line-height:1.9}.about-copy p+p{margin-top:12px}.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fact{display:flex;flex-direction:column;justify-content:space-between;min-height:130px;padding:17px;border:1px solid var(--line);border-radius:16px;background:#fff}.fact small{color:#829087;font-size:8px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.fact strong{font-size:24px;letter-spacing:-.06em;line-height:1}.fact span{color:var(--muted);font-size:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat{padding:18px;border-radius:15px;background:var(--soft)}.stat b{display:block;color:var(--green);font-size:27px;line-height:1;letter-spacing:-.06em}.stat span{display:block;margin-top:7px;color:#68766d;font-size:9px}.stat small{display:block;margin-top:5px;color:#8a978e;font-size:8px}
+.projects{display:grid;gap:22px}.project{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 7px 30px rgba(31,64,42,.035)}.project:nth-child(even) .project-visual{order:2}.project-visual{position:relative;min-height:350px;padding:28px;display:flex;align-items:center;justify-content:center;background:#e9efe6}.project-visual.blue{background:#e8edf8}.project-visual.orange{background:#f3e9de}.project-visual.sage{background:#e5eee9}.preview-tag{position:absolute;top:16px;left:18px;z-index:3;padding:6px 9px;border:1px solid rgba(30,59,39,.12);border-radius:999px;background:rgba(255,255,255,.78);color:#516358;font-size:8px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.mock-window{width:100%;max-width:460px;overflow:hidden;border:1px solid #d9e2d9;border-radius:13px;background:#fff;box-shadow:0 18px 45px rgba(28,54,37,.14)}.mock-top{height:31px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #edf0eb;background:#fafbf9;color:#738077;font-size:8px}.mock-dots{display:flex;gap:4px}.mock-dots i{width:5px;height:5px;border-radius:50%;background:#c8d2c8}.mock-brand{font-size:8px;font-weight:850;color:#29382e}.mock-content{padding:14px}.mock-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#203529;font-size:11px;font-weight:850}.mock-title span{color:#6e8573;font-size:7px;font-weight:700}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.metric{padding:9px;border:1px solid #edf0ea;border-radius:8px;background:#fbfcfa}.metric small{display:block;color:#89948c;font-size:7px}.metric b{display:block;margin-top:5px;color:#253d2e;font-size:17px;letter-spacing:-.05em}.metric .green{color:#4a8656}.line-chart{display:flex;align-items:end;gap:6px;height:82px;margin-top:9px;padding:9px;border:1px solid #edf0ea;border-radius:8px;background:#fcfdfb}.line-chart i{flex:1;border-radius:3px 3px 0 0;background:#9bc48d}.line-chart i:nth-child(2n){background:#5f9368}.mock-footer{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#8a958d;font-size:7px}
+.college-mock{display:grid;grid-template-columns:75px 1fr;gap:10px}.mock-sidebar{padding:11px 8px;border-radius:7px;background:#213c30;color:white}.mock-sidebar b{display:block;margin-bottom:14px;font-size:8px}.mock-sidebar i{display:block;height:5px;margin:9px 0;border-radius:4px;background:rgba(255,255,255,.25)}.college-main{min-width:0}.college-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.college-cards div{padding:7px 5px;border:1px solid #edf0ed;border-radius:6px}.college-cards small{display:block;color:#819087;font-size:6px}.college-cards b{display:block;margin-top:4px;color:#263d2e;font-size:9px}.college-table{margin-top:8px;padding:8px;border:1px solid #edf0ed;border-radius:6px}.college-table i{display:block;height:8px;margin:6px 0;border-radius:3px;background:#f0f3ef}.college-table i:nth-child(2){width:83%}.college-table i:nth-child(3){width:92%}
+.game-visual{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#bfcbd0 0%,#e4c39e 43%,#75836f 44%,#405645 100%)}.game-sun{position:absolute;top:10%;left:50%;width:100px;height:100px;transform:translateX(-50%);border-radius:50%;background:rgba(255,238,192,.75);filter:blur(1px)}.game-hills{position:absolute;left:-10%;right:-10%;bottom:38%;height:110px;background:linear-gradient(140deg,#647a65,#394e43);clip-path:polygon(0 80%,15% 42%,30% 66%,48% 20%,62% 53%,78% 10%,100% 61%,100% 100%,0 100%)}.game-road{position:absolute;left:50%;bottom:-6%;width:85%;height:70%;transform:translateX(-50%);background:linear-gradient(90deg,#454d4b,#636866 50%,#3f4745);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}.game-road:before,.game-road:after{content:"";position:absolute;top:0;bottom:0;width:2px;background:#e8e4d2}.game-road:before{left:40%}.game-road:after{right:40%}.game-lane{position:absolute;left:50%;top:52%;width:4px;height:40px;transform:translateX(-50%);background:#f3efd9;box-shadow:0 51px 0 #f3efd9,0 102px 0 #f3efd9}.game-car{position:absolute;z-index:2;left:50%;bottom:9%;width:92px;height:42px;transform:translateX(-50%);border:2px solid #e8ba90;border-radius:25px 25px 12px 12px;background:linear-gradient(130deg,#d58a5c,#884837);box-shadow:0 12px 25px rgba(0,0,0,.3)}.game-car:before{content:"";position:absolute;left:20px;right:20px;top:-13px;height:20px;border:2px solid #e8ba90;border-bottom:0;border-radius:20px 20px 0 0;background:#344b48}
+.pos-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:9px}.product-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}.product-tile{padding:7px;border:1px solid #edf0ea;border-radius:7px;background:#fcfdfb}.product-tile i{display:block;width:21px;height:19px;margin-bottom:7px;border-radius:5px;background:#deeadc}.product-tile b{color:#536356;font-size:7px}.cart{padding:9px;border:1px solid #edf0ea;border-radius:8px}.cart b{display:block;margin-bottom:12px;font-size:8px}.cart i{display:block;height:5px;margin:9px 0;border-radius:4px;background:#edf0eb}.cart strong{display:block;margin-top:17px;padding-top:8px;border-top:1px solid #e6ebe5;color:#2c6a44;font-size:14px}
+.project-info{display:flex;flex-direction:column;justify-content:center;padding:34px}.project-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px;color:#7b8a7e;font-size:8px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.project-status{padding:5px 8px;border-radius:999px;background:#eef4e9;color:#527347;letter-spacing:.04em}.project-info h3{margin:0 0 9px;font-size:clamp(27px,3.2vw,38px);line-height:1;letter-spacing:-.065em}.project-sub{margin-bottom:14px;color:#59815e;font-size:10px;font-weight:800}.project-info p{margin:0;color:#68746b;font-size:11px;line-height:1.9}.project-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.project-details small{display:block;margin-bottom:6px;color:#7d8b80;font-size:8px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.project-details span{display:block;color:#334239;font-size:9px;line-height:1.7}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.chips span{padding:5px 8px;border-radius:6px;background:#f0f4ed;color:#526456;font-size:8px;font-weight:750}.project-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;padding-top:12px;border-top:1px solid var(--line);color:#819087;font-size:8px}.project-bottom a{color:#346945;font-weight:850}
+.capability-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.capability{padding:21px;border:1px solid var(--line);border-radius:17px;background:#fff;transition:.2s}.capability:hover{transform:translateY(-4px);border-color:#c5d5be;box-shadow:var(--shadow)}.cap-icon{width:37px;height:37px;display:grid;place-items:center;margin-bottom:18px;border-radius:12px;background:var(--soft);color:var(--green);font-size:15px;font-weight:900}.capability h3{margin:0 0 8px;font-size:14px;letter-spacing:-.03em}.capability p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}.step{padding:22px;border-right:1px solid var(--line)}.step:last-child{border-right:0}.step small{color:#6a9561;font-size:9px;font-weight:900;letter-spacing:.1em}.step h3{margin:12px 0 6px;font-size:15px}.step p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px}.faq-intro p{max-width:300px;color:var(--muted);font-size:11px;line-height:1.9}.faq-list details{padding:17px 0;border-bottom:1px solid var(--line)}.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;font-size:12px;font-weight:800}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:"+";color:#58835b;font-size:18px;font-weight:500}.faq-list details[open] summary:after{content:"−"}.faq-list details p{max-width:650px;margin:10px 28px 0 0;color:var(--muted);font-size:10px;line-height:1.9}
+.contact{padding:70px 0;background:var(--green);color:#fff}.contact-grid{display:grid;grid-template-columns:1fr .9fr;gap:40px;align-items:center}.contact h2{max-width:650px;margin:12px 0 13px;font-size:clamp(44px,6vw,70px);line-height:.98;letter-spacing:-.075em}.contact p{max-width:490px;color:#d2dfd4;font-size:11px;line-height:1.9}.contact-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.contact-link{display:flex;flex-direction:column;justify-content:space-between;min-height:95px;padding:15px;border:1px solid rgba(255,255,255,.22);border-radius:13px;background:rgba(255,255,255,.06);transition:.2s}.contact-link:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}.contact-link small{color:#c8d8c8;font-size:8px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.contact-link b{margin-top:12px;font-size:12px}.contact-link span{color:#d3e2d3;font-size:9px}
+.footer{padding:21px 0;background:#12251b;color:#b8c7b9;font-size:9px}.footer-inner{display:flex;justify-content:space-between;gap:18px;align-items:center}.footer strong{color:#fff}.backtop{color:#d7f1b0;font-weight:800}
+@media(max-width:900px){.hero-grid{gap:32px}.photo-card{height:500px}.capability-grid{grid-template-columns:repeat(2,1fr)}.project-info{padding:25px}.project-visual{min-height:320px}.section-head{align-items:start;flex-direction:column}.section-intro{max-width:600px}}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.nav{height:66px}.menu{display:block}.nav-button{display:none}.navlinks{position:absolute;top:66px;left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}.navlinks.open{display:flex}.navlinks a{padding:11px 12px}.hero{padding:48px 0 38px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-copy h1{font-size:clamp(49px,12vw,70px)}.photo-stage{max-width:100%;margin:0 auto;padding-left:12px}.photo-card{height:490px}.photo-note{left:0}.tech-inner{display:block}.tech-list{justify-content:flex-start;margin-top:12px}.section{padding:62px 0}.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.project{grid-template-columns:1fr}.project:nth-child(even) .project-visual{order:0}.project-visual{min-height:290px}.project-info{padding:22px}.process{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--line)}.faq-grid{grid-template-columns:1fr;gap:15px}.contact-grid{grid-template-columns:1fr;gap:25px}.footer-inner{flex-direction:column;align-items:flex-start}}
+@media(max-width:430px){.photo-card{height:420px}.photo-badge{right:-4px}.about-facts{gap:7px}.fact{min-height:110px;padding:13px}.fact strong{font-size:19px}.project-visual{min-height:245px;padding:17px}.project-details{grid-template-columns:1fr}.capability-grid{grid-template-columns:1fr 1fr}.capability{padding:16px}.process{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.contact-list{gap:7px}.contact-link{padding:12px;min-height:85px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#home"><span class="brand-symbol">MF/</span><span>MUHAMMAD FARHAN<small>Personal developer portfolio</small></span></a>
-      <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">MENU +</button>
-      <nav class="navlinks" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#work">Selected work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
-      </nav>
-      <a class="nav-cta" href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    </div>
-  </header>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-icon">MF</span><span>Muhammad Farhan<small>Student developer · Pakistan</small></span></a>
+<button class="menu" id="menuButton" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="navlinks" id="navlinks"><a href="#about">About</a><a href="#services">What I do</a><a href="#work">Projects</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<a class="nav-button" href="mailto:mf2363759@gmail.com">Let's connect ↗</a>
+</div></header>
 
-  <main id="home">
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-meta"><span>Portfolio / 2026</span><span>Hafizabad, Pakistan</span><span>Independent student developer</span></div>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div>
-              <div class="hero-eyebrow">A curious mind building useful things</div>
-              <h1>Ideas into<br><span class="outline">digital</span><br><span class="blue">reality.</span></h1>
-              <p class="hero-description">I'm <strong>Muhammad Farhan</strong> — an ICS student and aspiring software developer. I build and explore software across machine learning, full-stack applications, business tools, and 3D game development. This is where I document the work, the thinking, and the progress.</p>
-              <div class="hero-actions">
-                <a class="button" href="#work">Explore selected work <span>↘</span></a>
-                <a class="button secondary" href="mailto:mf2363759@gmail.com">Let's connect <span>↗</span></a>
-              </div>
-            </div>
-            <div class="hero-bottom">
-              <div><small>Currently studying</small><strong>Intermediate · ICS Physics</strong></div>
-              <div class="hero-social"><a href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://instagram.com/itx_farhan220" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.tiktok.com/@itx_farhan220" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div>
-            </div>
-          </div>
-          <div class="portrait-wrap">
-            <span class="portrait-index">01 — THE BUILDER</span>
-            <img class="portrait" src="assets/farhan-profile.webp" alt="Muhammad Farhan in a navy blue double-breasted suit taking a mirror selfie in a café" width="420" height="746" fetchpriority="high">
-            <div class="portrait-caption"><div><span>Student / Developer</span><strong>Muhammad Farhan</strong></div><small>LEARNING BY BUILDING.<br>GROWING WITH EVERY PROJECT.</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<div class="eyebrow">Strategy · Software · Curiosity</div>
+<h1>Building digital ideas into <span>real experiences.</span></h1>
+<p class="hero-text">I'm <strong>Muhammad Farhan</strong> — an ICS student and aspiring software developer from Pakistan. I explore how technology can solve practical problems, from machine-learning dashboards and full-stack platforms to retail software and 3D driving experiences.</p>
+<div class="hero-actions"><a class="btn" href="#work">Explore my projects ↘</a><a class="btn btn-light" href="mailto:mf2363759@gmail.com">Get in touch ↗</a></div>
+<div class="hero-meta"><span class="meta-dot">Intermediate · ICS Physics</span><span class="meta-dot">Hafizabad, Pakistan</span><span class="meta-dot">Learning by building</span></div>
+</div>
+<div class="photo-stage">
+<div class="photo-note">HELLO, I'M FARHAN<span>Student developer · Project builder</span></div>
+<div class="photo-card">
+<img id="farhanPortrait" src="./assets/farhan-profile.webp" alt="Muhammad Farhan wearing a navy blue double-breasted suit and white shirt, taking a mirror selfie in a café" width="280" height="498" fetchpriority="high">
+<div class="photo-label"><small>Curious mind · Practical builds</small><strong>Muhammad Farhan</strong></div>
+</div>
+<div class="photo-badge"><span class="badge-icon">↗</span><span><b>Open to learning</b><small>Projects · Collaboration · Growth</small></span></div>
+</div>
+</div></section>
 
-    <div class="ticker" aria-label="Areas of interest">
-      <div class="ticker-track"><span>Software development</span><span>Machine learning</span><span>Full-stack applications</span><span>3D game development</span><span>Problem solving</span><span>Software development</span><span>Machine learning</span><span>Full-stack applications</span><span>3D game development</span><span>Problem solving</span></div>
-    </div>
+<section class="tech-band"><div class="wrap tech-inner"><div class="tech-label">Tools in my learning stack</div><div class="tech-list"><span class="tech-pill">Python</span><span class="tech-pill">JavaScript</span><span class="tech-pill">TypeScript</span><span class="tech-pill">Next.js</span><span class="tech-pill">Supabase</span><span class="tech-pill">Streamlit</span><span class="tech-pill">GitHub</span></div></div></section>
 
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-number">01 / ABOUT</div>
-          <div><div class="section-kicker">The person behind the projects</div><h2 class="section-title">Student by status.<br>Builder by habit.</h2></div>
-          <p class="section-intro">A growing developer profile rooted in learning, experimentation, and practical work — with a long-term interest in software engineering and global opportunities.</p>
-        </div>
-        <div class="about-grid">
-          <div class="about-statement">
-            <p class="big-quote">I don't want to just learn how software works. I want to <span>build things</span> that people can use.</p>
-            <p>I'm currently studying <strong>Intermediate (ICS – Physics)</strong> in Pakistan. Alongside my studies, I explore programming, databases, data analysis, machine learning, cloud fundamentals, and interactive 3D applications.</p>
-            <p>My process is hands-on: understand a problem, plan a solution, build the interface and logic, test it, and improve it. I use this portfolio to share real progress and clearly document what I have built and what is still in development.</p>
-          </div>
-          <div class="facts-grid">
-            <div class="fact"><small>01 / Education</small><strong>ICS<br>Physics</strong><em>Intermediate student</em></div>
-            <div class="fact"><small>02 / Based in</small><strong>Pakistan</strong><em>Hafizabad</em></div>
-            <div class="fact"><small>03 / Focus</small><strong>Software<br>Engineering</strong><em>Learning by building</em></div>
-            <div class="fact"><small>04 / Interests</small><strong>AI · Web · 3D</strong><em>Practical projects</em></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="section" id="about"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">01 · About me</div><h2>Curiosity turns into capability.</h2></div><p class="section-intro">My path is built around learning the fundamentals, applying them to real projects, and getting better with every iteration.</p></div>
+<div class="about-grid">
+<div class="about-copy"><h3>I don't just want to study technology. I want to <span>build things</span> with it.</h3><p>I'm currently studying Intermediate (ICS – Physics) in Pakistan. Alongside my studies, I work on software projects that help me understand programming, databases, machine learning, product design, and interactive 3D experiences.</p><p>I enjoy the complete process: understanding a problem, planning features, building an interface, connecting data, testing the result, and refining the details. This portfolio documents what I've worked on and what I'm still learning — honestly and transparently.</p></div>
+<div class="about-facts">
+<div class="fact"><small>Education</small><strong>ICS<br>Physics</strong><span>Intermediate student</span></div>
+<div class="fact"><small>Location</small><strong>Pakistan</strong><span>Hafizabad</span></div>
+<div class="fact"><small>Core interest</small><strong>Software</strong><span>Full-stack & product building</span></div>
+<div class="fact"><small>Exploring</small><strong>AI · 3D</strong><span>Data and game development</span></div>
+</div></div>
+<div class="stats">
+<div class="stat"><b>04</b><span>Featured projects</span><small>Personal and academic work</small></div>
+<div class="stat"><b>7,043</b><span>Sample customer records</span><small>IBM Telco dataset used in churn project</small></div>
+<div class="stat"><b>33</b><span>CollegeOS pages</span><small>Implementation snapshot</small></div>
+<div class="stat"><b>57</b><span>RLS-protected tables</span><small>CollegeOS database snapshot</small></div>
+</div>
+</div></section>
 
-    <section class="section paper" id="work">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-number">02 / SELECTED WORK</div>
-          <div><div class="section-kicker">Projects, experiments & case studies</div><h2 class="section-title">Built to solve.<br>Made to improve.</h2></div>
-          <p class="section-intro">Four projects that represent different areas of my learning — from data-driven prediction to full-stack systems, store software, and 3D game development.</p>
-        </div>
+<section class="section section-white" id="services"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">02 · What I explore</div><h2>From concept to working product.</h2></div><p class="section-intro">These are the areas I practise through personal and academic projects — not a list of commercial services or claims of expert-level mastery.</p></div>
+<div class="capability-grid">
+<article class="capability"><span class="cap-icon">01</span><h3>Full-stack applications</h3><p>Designing practical web experiences, connecting frontend workflows to databases, and exploring authentication and role-based access.</p></article>
+<article class="capability"><span class="cap-icon">02</span><h3>Data & machine learning</h3><p>Exploring datasets, building analytics dashboards, creating prediction workflows, and turning raw information into readable insights.</p></article>
+<article class="capability"><span class="cap-icon">03</span><h3>Business software</h3><p>Working on point-of-sale and store workflows, product management, receipt presentation, and reliable data handling.</p></article>
+<article class="capability"><span class="cap-icon">04</span><h3>Interactive 3D projects</h3><p>Learning about vehicle physics, 3D models, controls, road environments, and performance-conscious browser experiences.</p></article>
+</div>
+</div></section>
 
-        <div class="projects">
-          <article class="project">
-            <div class="project-art churn">
-              <span class="art-label">01 / DATA & MACHINE LEARNING</span><span class="art-number">01</span>
-              <div class="dash-ui">
-                <div class="dash-top"><span>CUSTOMER CHURN / ANALYTICS</span><span>IBM TELCO DATASET</span></div>
-                <div class="dash-stats">
-                  <div class="dash-stat"><small>TOTAL CUSTOMERS</small><b>7,043</b></div>
-                  <div class="dash-stat"><small>RETAINED</small><b class="lime">5,174</b></div>
-                  <div class="dash-stat"><small>CHURNED</small><b>1,869</b></div>
-                </div>
-                <div class="bar-chart"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:74%"></i><i style="height:100%"></i><i style="height:81%"></i><i style="height:92%"></i></div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="meta"><span>PROJECT 01</span><span>Academic final project · Completed</span></div>
-              <h3>Customer Churn Prediction</h3>
-              <p class="sub">Turning customer data into useful insights</p>
-              <p>An interactive machine-learning project built around the IBM Telco Customer Churn sample dataset. The application helps explore customer behaviour, compare churn and retention patterns, and review a prediction for an individual customer through a dashboard.</p>
-              <div class="project-details">
-                <div><small>The challenge</small><span>Raw customer records are difficult to interpret quickly. This project presents the data in a visual, interactive form to help identify churn patterns.</span></div>
-                <div><small>What I built</small><span>A Streamlit dashboard with dataset analysis, churn-versus-retention views, customer-level input, and a prediction workflow.</span></div>
-              </div>
-              <div class="project-tags"><span>7,043 customers</span><span>5,174 retained</span><span>1,869 churned</span><span>26.5% churn rate</span></div>
-              <div class="project-foot"><span>Python · Streamlit · Data Analysis · ML</span><span>Academic work</span></div>
-            </div>
-          </article>
+<section class="section" id="work"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">03 · Selected work</div><h2>Projects with purpose.</h2></div><p class="section-intro">A closer look at four projects that represent different sides of my learning journey. Each preview below is an illustrative interface concept, not a captured screenshot of the live application.</p></div>
+<div class="projects">
+<article class="project">
+<div class="project-visual"><span class="preview-tag">Interface preview · Analytics dashboard</span><div class="mock-window"><div class="mock-top"><span class="mock-dots"><i></i><i></i><i></i></span><span class="mock-brand">RETENTION / INSIGHTS</span><span>STREAMLIT</span></div><div class="mock-content"><div class="mock-title">Customer overview <span>IBM TELCO SAMPLE</span></div><div class="metric-grid"><div class="metric"><small>TOTAL CUSTOMERS</small><b>7,043</b></div><div class="metric"><small>RETAINED</small><b class="green">5,174</b></div><div class="metric"><small>CHURNED</small><b>1,869</b></div></div><div class="line-chart"><i style="height:32%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:58%"></i><i style="height:90%"></i><i style="height:68%"></i><i style="height:100%"></i><i style="height:82%"></i><i style="height:92%"></i></div><div class="mock-footer"><span>Churn rate: 26.5%</span><span>Customer analysis</span></div></div></div></div>
+<div class="project-info"><div class="project-meta"><span>PROJECT 01</span><span class="project-status">Academic · Completed</span></div><h3>Customer Churn Prediction</h3><div class="project-sub">Understand behaviour. Explore retention.</div><p>An interactive machine-learning project built around the IBM Telco Customer Churn sample dataset. The dashboard helps explore customer behaviour, compare churn and retention patterns, and run an individual customer prediction workflow.</p><div class="project-details"><div><small>What it includes</small><span>Dataset overview, churn/retention analysis, customer-level input, and prediction results in an interactive Streamlit dashboard.</span></div><div><small>Dataset facts</small><span>7,043 customers: 5,174 retained and 1,869 churned, giving a 26.5% sample churn rate.</span></div></div><div class="chips"><span>Python</span><span>Streamlit</span><span>Data analysis</span><span>Machine learning</span></div><div class="project-bottom"><span>Academic final-project work</span><span>Case study ↗</span></div></div>
+</article>
 
-          <article class="project">
-            <div class="project-art college">
-              <span class="art-label">02 / FULL-STACK SOFTWARE</span><span class="art-number">02</span>
-              <div class="college-ui">
-                <div class="college-sidebar"><b>CollegeOS</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="college-main"><div class="college-title">Academic overview</div><div class="college-cards"><span>STUDENT<br>PORTAL</span><span>TEACHER<br>TOOLS</span><span>ADMIN<br>CONTROL</span></div><div class="college-table"><i></i><i></i><i></i><i></i></div></div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="meta"><span>PROJECT 02</span><span>Full-stack system · Built</span></div>
-              <h3>CollegeOS</h3>
-              <p class="sub">One platform for an academic community</p>
-              <p>A college management system designed around role-specific academic workflows. Instead of giving every user the same experience, CollegeOS separates access and tools for Super Admin, Teacher, and Student roles.</p>
-              <div class="project-details">
-                <div><small>Architecture</small><span>Next.js application with Supabase backend, PostgreSQL data, role-aware flows, and Row Level Security policies.</span></div>
-                <div><small>Implementation snapshot</small><span>33 pages, 57 RLS-protected tables, 6 API routes, 8 server actions, and 13 migrations in the project build.</span></div>
-              </div>
-              <div class="project-tags"><span>Super Admin</span><span>Teacher</span><span>Student</span><span>Role-based access</span></div>
-              <div class="project-foot"><span>Next.js · TypeScript · Supabase · PostgreSQL</span><span>Academic management</span></div>
-            </div>
-          </article>
+<article class="project">
+<div class="project-visual blue"><span class="preview-tag">Interface preview · Academic management</span><div class="mock-window"><div class="mock-top"><span class="mock-dots"><i></i><i></i><i></i></span><span class="mock-brand">COLLEGEOS / PORTAL</span><span>OVERVIEW</span></div><div class="mock-content"><div class="college-mock"><aside class="mock-sidebar"><b>CollegeOS</b><i></i><i></i><i></i><i></i><i></i></aside><div class="college-main"><div class="mock-title">Academic dashboard <span>2026 / 27</span></div><div class="college-cards"><div><small>ROLE</small><b>Admin</b></div><div><small>PORTAL</small><b>Teacher</b></div><div><small>ACCESS</small><b>Student</b></div></div><div class="college-table"><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div></div>
+<div class="project-info"><div class="project-meta"><span>PROJECT 02</span><span class="project-status">Full-stack · Built</span></div><h3>CollegeOS</h3><div class="project-sub">One academic platform. Role-aware workflows.</div><p>A college management system designed to organise academic workflows for administrators, teachers, and students. The platform separates the experience into three roles instead of offering the same tools to every user.</p><div class="project-details"><div><small>Core features</small><span>Role-based access for Super Admin, Teacher, and Student with academic workflows, protected data, and structured application pages.</span></div><div><small>Implementation snapshot</small><span>Next.js and Supabase build with 33 pages, 57 RLS-protected tables, 6 API routes, and 8 server actions.</span></div></div><div class="chips"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span></div><div class="project-bottom"><span>Full-stack application</span><span>Case study ↗</span></div></div>
+</article>
 
-          <article class="project">
-            <div class="project-art revora">
-              <span class="art-label">03 / 3D GAME DEVELOPMENT</span><span class="art-number">03</span>
-              <div class="road-scene"><div class="road"></div><div class="road-center"></div><div class="game-hud"><span>REVORA / DRIVE SYSTEM</span><span>ENGINE ONLINE</span></div><div class="game-car"><i class="wheel l"></i><i class="wheel r"></i></div></div>
-            </div>
-            <div class="project-info">
-              <div class="meta"><span>PROJECT 03</span><span>Game development · In progress</span></div>
-              <h3>REVora</h3>
-              <p class="sub">A browser-based 3D driving experience</p>
-              <p>An original web-car game project focused on the driving experience, vehicle behaviour, and an immersive road environment. The aim is to keep improving the game while balancing visuals, physics, and performance on desktop and mobile devices.</p>
-              <div class="project-details">
-                <div><small>Core development</small><span>3D car assets, vehicle handling, driving physics, automatic gear changes, road design, and responsive controls.</span></div>
-                <div><small>Engineering focus</small><span>Model integration, vehicle tuning, open-world environment direction, and performance optimisation for lower-powered devices.</span></div>
-              </div>
-              <div class="project-tags"><span>3D vehicle models</span><span>Driving physics</span><span>Automatic gearbox</span><span>Road environments</span></div>
-              <div class="project-foot"><span>JavaScript · Vite · 3D assets</span><span>Original game project</span></div>
-            </div>
-          </article>
+<article class="project">
+<div class="project-visual orange"><span class="preview-tag">Visual concept · 3D driving project</span><div class="game-visual"><div class="game-sun"></div><div class="game-hills"></div><div class="game-road"></div><div class="game-lane"></div><div class="game-car"></div></div></div>
+<div class="project-info"><div class="project-meta"><span>PROJECT 03</span><span class="project-status">In development</span></div><h3>REVora</h3><div class="project-sub">A browser-based 3D driving experience.</div><p>An original web-car game focused on driving feel, vehicle handling, and an immersive road environment. The development goal is to balance visuals, physics, and smooth performance across desktop and mobile hardware.</p><div class="project-details"><div><small>What I'm building</small><span>3D vehicle models, vehicle physics, automatic gear changes, road and environment improvements, and responsive driving controls.</span></div><div><small>Technical focus</small><span>Model integration, vehicle tuning, open-world direction, and performance optimisation for lower-powered devices.</span></div></div><div class="chips"><span>JavaScript</span><span>Vite</span><span>3D assets</span><span>Driving physics</span></div><div class="project-bottom"><span>Original game project</span><span>In progress</span></div></div>
+</article>
 
-          <article class="project">
-            <div class="project-art pos">
-              <span class="art-label">04 / BUSINESS SOFTWARE</span><span class="art-number">04</span>
-              <div class="pos-ui">
-                <div class="pos-products"><div class="pos-product"><i></i><b>Product catalogue</b></div><div class="pos-product"><i></i><b>Quick sale</b></div><div class="pos-product"><i></i><b>Store items</b></div><div class="pos-product"><i></i><b>Inventory</b></div></div>
-                <div class="pos-cart"><b>Current sale</b><i></i><i></i><i></i><i></i><div class="pos-total">TOTAL / PKR</div></div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="meta"><span>PROJECT 04</span><span>Business application · In progress</span></div>
-              <h3>OpenPOS</h3>
-              <p class="sub">Point of sale software for everyday retail</p>
-              <p>A point-of-sale project focused on practical store workflows. The work centres on product and sales operations, receipt presentation, and dependable data handling across supported devices.</p>
-              <div class="project-details">
-                <div><small>Product direction</small><span>Store-oriented product management, checkout workflows, receipt output, and connected desktop/mobile experiences.</span></div>
-                <div><small>Engineering focus</small><span>Store ID isolation, data synchronisation, and keeping one store's records separated from another store's data.</span></div>
-              </div>
-              <div class="project-tags"><span>Store operations</span><span>Sales workflows</span><span>Receipt design</span><span>Data sync</span></div>
-              <div class="project-foot"><span>Web technologies · Supabase</span><a href="https://openpos.edgeone.dev" target="_blank" rel="noopener noreferrer">Open project website ↗</a></div>
-            </div>
-          </article>
-        </div>
-        <p style="margin:18px 0 0;color:#757a73;font:8px 'Courier New',monospace;letter-spacing:.06em">PROJECT STATUS IS SHOWN HONESTLY. PUBLIC SOURCE-CODE LINKS WILL BE ADDED WHEN THE INDIVIDUAL REPOSITORIES ARE READY.</p>
-      </div>
-    </section>
+<article class="project">
+<div class="project-visual sage"><span class="preview-tag">Interface preview · Retail point of sale</span><div class="mock-window"><div class="mock-top"><span class="mock-dots"><i></i><i></i><i></i></span><span class="mock-brand">OPENPOS / STORE TERMINAL</span><span>CHECKOUT</span></div><div class="mock-content"><div class="mock-title">New sale <span>STORE WORKSPACE</span></div><div class="pos-grid"><div class="product-tiles"><div class="product-tile"><i></i><b>Daily essentials</b></div><div class="product-tile"><i></i><b>Grocery items</b></div><div class="product-tile"><i></i><b>Household</b></div><div class="product-tile"><i></i><b>Personal care</b></div></div><div class="cart"><b>Current cart</b><i></i><i></i><i></i><i></i><strong>PKR · Total</strong></div></div><div class="mock-footer"><span>Products / checkout</span><span>POS workflow</span></div></div></div></div>
+<div class="project-info"><div class="project-meta"><span>PROJECT 04</span><span class="project-status">Business software · In progress</span></div><h3>OpenPOS</h3><div class="project-sub">Practical point-of-sale workflows for retail.</div><p>A point-of-sale system focused on everyday store operations. The work centres on product and sales workflows, receipt presentation, and reliable data handling across supported devices.</p><div class="project-details"><div><small>Product direction</small><span>Store-oriented product management, checkout workflows, receipt output, and connected desktop/mobile experiences.</span></div><div><small>Engineering focus</small><span>Store ID isolation, data synchronisation, and ensuring one store's records remain separate from another store's data.</span></div></div><div class="chips"><span>Web technologies</span><span>Supabase</span><span>Store workflows</span><span>Data sync</span></div><div class="project-bottom"><span>OpenPOS project</span><a href="https://openpos.edgeone.dev" target="_blank" rel="noopener noreferrer">Project website ↗</a></div></div>
+</article>
+</div>
+</div></section>
 
-    <section class="section" id="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-number">03 / TOOLKIT</div>
-          <div><div class="section-kicker">Technologies & areas of interest</div><h2 class="section-title">Tools I use.<br>Skills I grow.</h2></div>
-          <p class="section-intro">A practical toolkit shaped by coursework and project work. I keep strengthening the fundamentals as I explore new technologies.</p>
-        </div>
-        <div class="skills-layout">
-          <div class="skill-group"><small>01 / Programming</small><h3>Languages</h3><div class="skill-tags"><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span></div></div>
-          <div class="skill-group"><small>02 / Web engineering</small><h3>Frontend & frameworks</h3><div class="skill-tags"><span>HTML</span><span>CSS</span><span>React</span><span>Next.js</span><span>Vite</span></div></div>
-          <div class="skill-group"><small>03 / Data & backend</small><h3>Platforms</h3><div class="skill-tags"><span>Streamlit</span><span>Supabase</span><span>PostgreSQL</span><span>APIs</span></div></div>
-          <div class="skill-group"><small>04 / Development tools</small><h3>Workflow</h3><div class="skill-tags"><span>Git</span><span>GitHub</span><span>PowerShell</span><span>VS Code</span></div></div>
-          <div class="skill-group"><small>05 / Data science</small><h3>Machine learning</h3><div class="skill-tags"><span>Data preparation</span><span>Analysis</span><span>Prediction workflows</span></div></div>
-          <div class="skill-group"><small>06 / Exploration</small><h3>Current interests</h3><div class="skill-tags"><span>Cloud fundamentals</span><span>3D development</span><span>Performance</span><span>Open source</span></div></div>
-        </div>
-        <div class="learning-note">The technologies above reflect tools I have used or explored in my projects. I am still learning and do not claim expert-level proficiency in every item.</div>
-      </div>
-    </section>
+<section class="section section-white"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">04 · My approach</div><h2>Good work comes from good process.</h2></div><p class="section-intro">I'm learning to approach projects like products: start with the problem, work in small steps, and test what matters.</p></div>
+<div class="process">
+<div class="step"><small>01 / UNDERSTAND</small><h3>Start with the problem</h3><p>Work out what the user needs and what the project should actually do.</p></div>
+<div class="step"><small>02 / PLAN</small><h3>Make a clear structure</h3><p>Break the idea into screens, data, features, and manageable tasks.</p></div>
+<div class="step"><small>03 / BUILD</small><h3>Turn plans into code</h3><p>Develop, connect, test, and document the important pieces.</p></div>
+<div class="step"><small>04 / IMPROVE</small><h3>Learn from the result</h3><p>Fix issues, refine the experience, and keep improving over time.</p></div>
+</div>
+</div></section>
 
-    <section class="section paper" id="journey">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-number">04 / DIRECTION</div>
-          <div><div class="section-kicker">Education & development path</div><h2 class="section-title">The next chapter<br>is being built.</h2></div>
-          <p class="section-intro">A clear direction: strong fundamentals, documented projects, collaborative experience, and preparation for future academic and professional opportunities.</p>
-        </div>
-        <div class="journey-grid">
-          <article class="journey-card"><span class="journey-id">01</span><div><small>Current education</small><h3>Intermediate · ICS Physics</h3><p>Studying computer science alongside mathematics and physics, and applying those foundations through practical projects.</p></div></article>
-          <article class="journey-card"><span class="journey-id">02</span><div><small>Current priority</small><h3>Strengthen software fundamentals</h3><p>Improve programming, problem-solving, databases, testing, and the ability to build complete applications.</p></div></article>
-          <article class="journey-card"><span class="journey-id">03</span><div><small>Next milestone</small><h3>Open source & collaboration</h3><p>Publish well-documented repositories, learn team workflows, and make meaningful beginner-friendly contributions.</p></div></article>
-          <article class="journey-card"><span class="journey-id">04</span><div><small>Long-term direction</small><h3>Higher education & global opportunities</h3><p>Continue my education and work towards international study, internships, and a career in software development.</p></div></article>
-        </div>
-      </div>
-    </section>
+<section class="section" id="faq"><div class="wrap faq-grid">
+<div class="faq-intro"><div class="eyebrow">05 · Frequently asked</div><h2 style="margin:10px 0;font-size:clamp(35px,4vw,48px);line-height:1.05;letter-spacing:-.06em">A few things about me.</h2><p>Some quick context about my education, projects, and what I'm working towards.</p></div>
+<div class="faq-list">
+<details open><summary>What are you currently studying?</summary><p>I'm studying Intermediate (ICS – Physics) in Pakistan, while developing practical skills through personal and academic software projects.</p></details>
+<details><summary>Are all the projects finished?</summary><p>No. Customer Churn Prediction is an academic project; CollegeOS has a substantial built implementation; REVora and OpenPOS are still being developed. Their status is labelled on this page.</p></details>
+<details><summary>Where can I see the actual project screenshots?</summary><p>The cards currently contain illustrative interface previews. I will add real screenshots and working demo links when the project screens are supplied and the public demos are ready.</p></details>
+<details><summary>What opportunities am I interested in?</summary><p>I'm interested in learning, student programs, beginner-friendly open-source contributions, project collaboration, and future study or internship opportunities.</p></details>
+</div>
+</div></section>
 
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="contact-head">
-          <div><small>05 / Contact · Collaborate · Connect</small><h2>Let's make<br>something real.</h2></div>
-          <p>I'm happy to connect with fellow students, developers, mentors, and people working on interesting ideas. For study, projects, or opportunities, send me an email or find me on social media.</p>
-        </div>
-        <div class="contact-links">
-          <a class="contact-link" href="mailto:mf2363759@gmail.com"><small>01 / Email</small><strong>Say hello ↗</strong><span>mf2363759@gmail.com</span></a>
-          <a class="contact-link" href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer"><small>02 / GitHub</small><strong>View my work ↗</strong><span>@mf2363759-spec</span></a>
-          <a class="contact-link" href="https://instagram.com/itx_farhan220" target="_blank" rel="noopener noreferrer"><small>03 / Instagram</small><strong>Follow along ↗</strong><span>@itx_farhan220</span></a>
-          <a class="contact-link" href="https://www.tiktok.com/@itx_farhan220" target="_blank" rel="noopener noreferrer"><small>04 / TikTok</small><strong>Find me ↗</strong><span>@itx_farhan220</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer><div class="wrap footer-row"><span>© <span id="year">2026</span> <strong>MUHAMMAD FARHAN</strong> — CREATED WITH PURPOSE.</span><a class="toplink" href="#home">BACK TO TOP ↑</a></div></footer>
-  <script>
-    const menuButton=document.getElementById('menuButton');
-    const navLinks=document.getElementById('navLinks');
-    menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
-    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
-    document.getElementById('year').textContent=String(new Date().getFullYear());
-  </script>
-</body>
-</html>
+<section class="contact" id="contact"><div class="wrap contact-grid">
+<div><div class="eyebrow" style="color:#d8f1b0">06 · Contact</div><h2>Have a project or an idea? Let's connect.</h2><p>I'm always interested in meeting people who enjoy learning and building. For study opportunities, collaboration, or a conversation about software, email is the best way to reach me.</p></div>
+<div class="contact-list">
+<a class="contact-link" href="mailto:mf2363759@gmail.com"><small>Email</small><b>mf2363759@gmail.com</b><span>Send me an email ↗</span></a>
+<a class="contact-link" href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer"><small>GitHub</small><b>@mf2363759-spec</b><span>Explore my repositories ↗</span></a>
+<a class="contact-link" href="https://instagram.com/itx_farhan220" target="_blank" rel="noopener noreferrer"><small>Instagram</small><b>@itx_farhan220</b><span>Connect on Instagram ↗</span></a>
+<a class="contact-link" href="https://www.tiktok.com/@itx_farhan220" target="_blank" rel="noopener noreferrer"><small>TikTok</small><b>@itx_farhan220</b><span>Find me on TikTok ↗</span></a>
+</div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year">2026</span> <strong>Muhammad Farhan</strong> · Built with curiosity and care.</span><a class="backtop" href="#home">Back to top ↑</a></div></footer>
+<script>
+const menuButton=document.getElementById('menuButton'),navlinks=document.getElementById('navlinks');
+menuButton.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=String(new Date().getFullYear());
+const portrait=document.getElementById('farhanPortrait');
+portrait.addEventListener('error',()=>{portrait.alt='Portrait image could not be loaded. Please refresh after the GitHub Pages deployment finishes.';portrait.style.display='none';});
+</script>
+</body></html>
