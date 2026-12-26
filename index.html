@@ -1,183 +1,230 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f5">
-  <meta name="description" content="Muhammad Farhan — ICS student and aspiring software developer building practical projects in software, machine learning, and 3D game development.">
-  <title>Muhammad Farhan | Student Developer</title>
+  <meta name="theme-color" content="#0b1110">
+  <meta name="description" content="Muhammad Farhan is an ICS student and aspiring software developer from Pakistan, building projects in machine learning, full-stack software, POS systems, and 3D game development.">
+  <meta property="og:title" content="Muhammad Farhan — Student Developer">
+  <meta property="og:description" content="Explore my projects, skills, learning journey, and ways to connect.">
+  <meta property="og:type" content="website">
+  <title>Muhammad Farhan — Student Developer & Project Builder</title>
   <style>
-    :root {
-      color-scheme: light;
-      --paper: #f7f8f5;
-      --surface: #ffffff;
-      --ink: #17211d;
-      --muted: #64716a;
-      --line: #e3e9e3;
-      --accent: #16764d;
-      --accent-dark: #105d3c;
-      --soft: #eaf3ed;
-      --shadow: 0 18px 50px rgba(24, 44, 33, .07);
-      --radius: 20px;
-      --width: 1120px;
+    :root{
+      --bg:#0b1110;--panel:#111a18;--panel-2:#15211d;--panel-3:#1a2923;
+      --ink:#f2f5ed;--muted:#a1aea4;--muted-2:#78877d;--line:rgba(213,231,216,.12);
+      --lime:#c8f169;--lime-2:#a9d84b;--mint:#8bd8b0;--blue:#8bb8ff;--orange:#ffb77b;
+      --max:1180px;--r:22px;--shadow:0 26px 70px rgba(0,0,0,.26)
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;background-image:linear-gradient(rgba(220,240,225,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(220,240,225,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .muted{color:var(--muted)}
+    .accent{color:var(--lime)}
+    .site-header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(11,17,16,.86);backdrop-filter:blur(18px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.035em}
+    .brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--lime);color:#10170d;font-size:13px;font-weight:950;letter-spacing:-.08em}
+    .brand small{display:block;margin-top:-3px;color:var(--muted-2);font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+    .nav-links{display:flex;align-items:center;gap:25px;color:#bbc7bd;font-size:12px;font-weight:700}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--lime)}
+    .nav-action,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:11px 17px;font-size:12px;font-weight:800;transition:transform .2s,border-color .2s,background .2s}
+    .nav-action,.btn-primary{background:var(--lime);border-color:var(--lime);color:#10170d}
+    .nav-action:hover,.btn-primary:hover{transform:translateY(-2px);background:#d8ff86}
+    .btn-ghost{background:rgba(255,255,255,.025);color:var(--ink)}
+    .btn-ghost:hover{border-color:rgba(200,241,105,.6);transform:translateY(-2px)}
+    .menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit}
+    .hero{position:relative;overflow:hidden;padding:76px 0 66px}
+    .hero:after{content:"";position:absolute;right:-140px;top:6px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(147,202,88,.12),transparent 67%);pointer-events:none}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.07fr .93fr;gap:54px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:1px;background:var(--lime)}
+    h1,h2,h3,p{margin-top:0}
+    h1{margin:20px 0 19px;font-size:clamp(48px,6.3vw,78px);line-height:.99;letter-spacing:-.075em;font-weight:850}
+    h1 .line-two{color:var(--lime)}
+    .hero-copy{max-width:600px;margin-bottom:0;color:#b1beb4;font-size:15px;line-height:1.9}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px}
+    .social-inline{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:27px;color:var(--muted-2);font-size:11px}
+    .social-inline a{color:#d1dbd0;font-weight:700}
+    .social-inline a:hover{color:var(--lime)}
+    .available{display:inline-flex;align-items:center;gap:8px;margin-top:27px;color:#aab7ad;font-size:11px}
+    .pulse{width:8px;height:8px;border-radius:50%;background:#a9e66a;box-shadow:0 0 0 5px rgba(169,230,106,.12)}
+    .hero-visual{position:relative;padding:16px;border:1px solid rgba(211,237,211,.16);border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));box-shadow:var(--shadow);transform:rotate(1deg)}
+    .visual-inner{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#0d1512}
+    .window-top{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);color:#85948a;font-size:10px}
+    .window-dots{display:flex;gap:5px}.window-dots i{width:6px;height:6px;border-radius:50%;background:#53645a}
+    .window-title{font-weight:700;letter-spacing:.04em}
+    .dashboard{padding:17px}
+    .dash-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+    .dash-heading strong{font-size:13px}.dash-heading span{color:#91a197;font-size:9px}
+    .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .dash-stat{padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+    .dash-stat small{display:block;color:#92a096;font-size:8px;letter-spacing:.04em}
+    .dash-stat b{display:block;margin-top:4px;font-size:20px;letter-spacing:-.04em}
+    .dash-stat em{font-size:8px;color:var(--lime);font-style:normal}
+    .chart-wrap{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.02)}
+    .chart-label{display:flex;justify-content:space-between;color:#a6b2a9;font-size:9px}
+    .chart{height:104px;display:flex;align-items:end;gap:8px;padding:12px 5px 0}
+    .chart span{flex:1;min-width:0;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#d2f77e,#5e9c52);opacity:.9}
+    .chart span:nth-child(2n){opacity:.62}
+    .visual-bottom{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+    .mini-tile{padding:11px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+    .mini-tile small{display:block;color:#8e9d92;font-size:8px}
+    .mini-tile b{display:block;margin-top:5px;font-size:12px}
+    .visual-caption{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#89988e;font-size:9px;letter-spacing:.04em}
+    .visual-caption strong{color:var(--lime)}
+    .quick-strip{border-block:1px solid var(--line);background:rgba(255,255,255,.018)}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .quick-item{padding:19px 20px;border-right:1px solid var(--line)}
+    .quick-item:first-child{padding-left:0}.quick-item:last-child{border-right:0}
+    .quick-item b{display:block;color:var(--ink);font-size:18px;letter-spacing:-.045em}
+    .quick-item span{color:var(--muted-2);font-size:10px}
+    .section{padding:82px 0}
+    .section.alt{background:rgba(255,255,255,.018);border-block:1px solid var(--line)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+    .section-label{margin-bottom:9px;color:var(--lime);font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+    .section-title{margin:0;font-size:clamp(34px,4.2vw,48px);line-height:1.05;letter-spacing:-.065em;font-weight:800}
+    .section-intro{max-width:440px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px}
+    .about-main{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(145deg,rgba(200,241,105,.065),rgba(255,255,255,.018))}
+    .about-main p{margin:0;color:#b3c0b6;font-size:14px;line-height:1.95}
+    .about-main p+p{margin-top:15px}
+    .about-main strong{color:var(--ink)}
+    .about-side{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .info-card{padding:19px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+    .info-card .icon{display:grid;place-items:center;width:30px;height:30px;margin-bottom:14px;border-radius:10px;background:rgba(200,241,105,.1);color:var(--lime);font-size:13px;font-weight:900}
+    .info-card b{display:block;margin-bottom:4px;font-size:12px}
+    .info-card span{display:block;color:var(--muted-2);font-size:10px;line-height:1.6}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+    .project-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--panel);transition:transform .2s,border-color .2s,box-shadow .2s}
+    .project-card:hover{transform:translateY(-4px);border-color:rgba(200,241,105,.38);box-shadow:0 20px 52px rgba(0,0,0,.18)}
+    .project-art{position:relative;height:194px;overflow:hidden;padding:15px;border-bottom:1px solid var(--line);background:#101a17}
+    .art-churn{background:radial-gradient(circle at 80% 15%,rgba(200,241,105,.16),transparent 35%),linear-gradient(135deg,#17251e,#101714)}
+    .art-college{background:radial-gradient(circle at 80% 18%,rgba(139,184,255,.16),transparent 38%),linear-gradient(135deg,#15202b,#10161d)}
+    .art-game{background:radial-gradient(circle at 50% 15%,rgba(255,183,123,.2),transparent 45%),linear-gradient(180deg,#1a2423,#0d1313)}
+    .art-pos{background:radial-gradient(circle at 85% 12%,rgba(139,216,176,.17),transparent 37%),linear-gradient(135deg,#17241f,#101714)}
+    .art-window{height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:rgba(8,13,12,.72);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+    .art-bar{height:22px;display:flex;align-items:center;gap:4px;padding:0 9px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .art-bar i{width:5px;height:5px;border-radius:50%;background:#627269}
+    .art-content{padding:10px}
+    .art-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;color:#edf3eb;font-size:9px;font-weight:800}
+    .art-chip{padding:3px 6px;border-radius:4px;background:rgba(200,241,105,.12);color:var(--lime);font-size:7px}
+    .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .metric{padding:7px;border:1px solid rgba(255,255,255,.09);border-radius:6px;background:rgba(255,255,255,.035)}
+    .metric small{display:block;color:#93a197;font-size:6px}
+    .metric b{display:block;margin-top:2px;color:#f0f5ef;font-size:13px;letter-spacing:-.04em}
+    .metric.green b{color:var(--lime)}
+    .art-chart{height:54px;display:flex;align-items:end;gap:5px;margin-top:7px;padding:7px;border:1px solid rgba(255,255,255,.08);border-radius:6px}
+    .art-chart i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#d5f58d,#609c55)}
+    .college-layout{display:grid;grid-template-columns:52px 1fr;gap:7px}
+    .college-side{padding:7px 5px;border-radius:5px;background:#253646}
+    .college-side i{display:block;height:4px;margin:5px 0;border-radius:3px;background:rgba(255,255,255,.24)}
+    .college-main .metric-row{grid-template-columns:repeat(3,1fr)}
+    .college-list{display:grid;gap:4px;margin-top:7px}
+    .college-list i{height:10px;border-radius:4px;background:rgba(255,255,255,.07)}
+    .college-list i:nth-child(2){width:80%}.college-list i:nth-child(3){width:91%}
+    .road-scene{position:absolute;inset:0;overflow:hidden}
+    .sky-glow{position:absolute;top:-78px;left:50%;width:240px;height:180px;transform:translateX(-50%);border-radius:50%;background:rgba(255,176,104,.24);filter:blur(30px)}
+    .road{position:absolute;left:50%;bottom:-50px;width:72%;height:210px;transform:translateX(-50%);background:linear-gradient(90deg,#222c2a,#3c4641 48%,#222c2a);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+    .road:before,.road:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:rgba(255,255,255,.6)}
+    .road:before{left:43%}.road:after{right:43%}
+    .road-line{position:absolute;left:50%;top:76px;width:4px;height:58px;transform:translateX(-50%);background:#e8e9d7;box-shadow:0 67px 0 #e8e9d7,0 130px 0 #e8e9d7}
+    .car-shape{position:absolute;z-index:2;left:50%;bottom:12px;width:92px;height:46px;transform:translateX(-50%);border:2px solid #f0b77d;border-radius:26px 26px 15px 15px;background:linear-gradient(135deg,#e9a56d,#9e4e37);box-shadow:0 9px 25px rgba(0,0,0,.55)}
+    .car-shape:before{content:"";position:absolute;left:18px;right:18px;top:-13px;height:22px;border:2px solid #e9b78a;border-bottom:0;border-radius:24px 24px 0 0;background:linear-gradient(120deg,#324a48,#182523)}
+    .car-wheel{position:absolute;bottom:-5px;width:17px;height:14px;border-radius:4px;background:#090d0c;border:1px solid #5f6a61}
+    .car-wheel.left{left:9px}.car-wheel.right{right:9px}
+    .game-hud{position:absolute;z-index:3;top:14px;left:15px;right:15px;display:flex;justify-content:space-between;color:#f8e8d9;font-size:8px;font-weight:900;letter-spacing:.12em}
+    .game-hud span:last-child{color:#ffc78e}
+    .pos-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:7px}
+    .pos-products{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .pos-product{height:43px;padding:5px;border:1px solid rgba(255,255,255,.09);border-radius:5px;background:rgba(255,255,255,.035)}
+    .pos-product i{display:block;width:19px;height:18px;margin-bottom:3px;border-radius:4px;background:rgba(139,216,176,.24)}
+    .pos-product b{color:#dce7df;font-size:6px}
+    .pos-cart{padding:8px;border:1px solid rgba(255,255,255,.09);border-radius:6px;background:rgba(255,255,255,.035)}
+    .pos-cart i{display:block;height:5px;margin-bottom:8px;border-radius:3px;background:rgba(255,255,255,.12)}
+    .pos-total{margin-top:14px;padding-top:7px;border-top:1px solid rgba(255,255,255,.11);color:var(--lime);font-size:13px;font-weight:900}
+    .project-body{padding:21px 22px 22px}
+    .project-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+    .project-number{color:var(--lime);font-size:9px;font-weight:900;letter-spacing:.15em}
+    .project-status{padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:#afbbb1;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+    .project-body h3{margin:0 0 8px;font-size:23px;letter-spacing:-.05em}
+    .project-summary{margin:0 0 14px;color:#aebbb1;font-size:11px;line-height:1.8}
+    .detail-block{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+    .detail-label{display:block;margin-bottom:5px;color:#d8e3d8;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+    .detail-text{margin:0;color:#8f9f94;font-size:10px;line-height:1.75}
+    .feature-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .feature{padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.055);color:#bbc9bd;font-size:9px;font-weight:700}
+    .tech-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+    .tech-line span{color:#788a7e;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+    .tech-line b{color:#c5d2c7;font-size:9px;font-weight:700}
+    .project-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+    .project-foot small{color:#75857a;font-size:9px}
+    .project-link{color:var(--lime);font-size:10px;font-weight:800}
+    .project-link:hover{text-decoration:underline}
+    .skills-layout{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .skill-group{padding:20px;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
+    .skill-group h3{margin:0 0 13px;font-size:12px}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:7px}
+    .skill-tags span{padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:#bfccc1;font-size:9px;font-weight:700}
+    .learning-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:15px;padding:17px 20px;border:1px solid rgba(200,241,105,.18);border-radius:14px;background:rgba(200,241,105,.045)}
+    .learning-bar b{display:block;font-size:11px}.learning-bar span{color:#9ba99e;font-size:9px}
+    .learning-tag{flex:none;padding:7px 10px;border-radius:999px;background:rgba(200,241,105,.12);color:var(--lime);font-size:9px;font-weight:900}
+    .journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .journey-card{display:flex;gap:15px;padding:21px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+    .journey-mark{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(200,241,105,.1);color:var(--lime);font-weight:900;font-size:11px}
+    .journey-card small{display:block;margin-bottom:4px;color:var(--lime);font-size:8px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+    .journey-card h3{margin:0 0 5px;font-size:14px}
+    .journey-card p{margin:0;color:#95a398;font-size:10px;line-height:1.7}
+    .contact-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;padding:34px;border:1px solid rgba(200,241,105,.2);border-radius:24px;background:linear-gradient(120deg,#17251d,#111a17 65%,#18231b)}
+    .contact-panel:after{content:"";position:absolute;right:-100px;top:-160px;width:360px;height:360px;border:1px solid rgba(200,241,105,.13);border-radius:50%;box-shadow:0 0 0 26px rgba(200,241,105,.025),0 0 0 54px rgba(200,241,105,.02)}
+    .contact-copy,.contact-list{position:relative;z-index:1}
+    .contact-copy h2{margin:0 0 12px;font-size:clamp(36px,4.5vw,54px);line-height:1.03;letter-spacing:-.07em}
+    .contact-copy p{max-width:470px;margin:0;color:#a9b7aa;font-size:11px;line-height:1.85}
+    .contact-list{display:grid;gap:8px;align-content:center}
+    .contact-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(5,10,8,.2);transition:background .2s,border-color .2s}
+    .contact-item:hover{border-color:rgba(200,241,105,.55);background:rgba(200,241,105,.06)}
+    .contact-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .contact-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:rgba(200,241,105,.11);color:var(--lime);font-size:11px;font-weight:900}
+    .contact-left b{display:block;font-size:10px}.contact-left small{display:block;overflow:hidden;max-width:230px;color:#829186;font-size:8px;text-overflow:ellipsis}
+    .contact-arrow{color:var(--lime);font-size:12px}
+    .closing-note{margin-top:25px;color:#76877b;font-size:9px}
+    footer{padding:25px 0;border-top:1px solid var(--line);color:#78887d;font-size:9px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .footer-inner strong{color:#c7d3c8}
+    .back-top{color:var(--lime);font-weight:800}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr 1fr;gap:28px}.project-art{height:178px}.skills-layout{grid-template-columns:repeat(2,1fr)}.quick-item{padding-inline:14px}}
+    @media(max-width:700px){
+      .wrap{width:min(var(--max),calc(100% - 32px))}
+      .nav{height:67px}.menu-btn{display:inline-flex}.nav-action{display:none}
+      .nav-links{position:absolute;top:67px;left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:#101916;box-shadow:var(--shadow)}
+      .nav-links.open{display:flex}.nav-links a{padding:11px 12px}
+      .hero{padding:58px 0 45px}.hero-grid{grid-template-columns:1fr;gap:32px}h1{font-size:clamp(48px,12.5vw,70px)}
+      .hero-visual{max-width:560px;transform:none}.quick-grid{grid-template-columns:repeat(2,1fr)}
+      .quick-item{padding:14px 12px;border-bottom:1px solid var(--line)}.quick-item:first-child{padding-left:12px}.quick-item:nth-child(2){border-right:0}.quick-item:nth-child(3){border-bottom:0}.quick-item:last-child{border-right:0;border-bottom:0}
+      .section{padding:60px 0}.section-head{display:block}.section-intro{margin-top:12px}
+      .about-grid,.contact-panel{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.project-art{height:190px}
+      .contact-panel{padding:24px}.journey-grid{grid-template-columns:1fr}
     }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #80b99b; outline-offset: 3px; }
-    .wrap { width: min(var(--width), calc(100% - 44px)); margin-inline: auto; }
-    .site-header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(247,248,245,.9); backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(227,233,227,.85);
-    }
-    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.04em; }
-    .brand-mark {
-      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
-      background: var(--ink); color: white; font-family: Georgia, serif; font-size: 17px; letter-spacing: -.06em;
-    }
-    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 13px; font-weight: 650; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-cta, .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 1px solid var(--ink); border-radius: 999px; padding: 11px 17px;
-      background: var(--ink); color: white; font-size: 13px; font-weight: 700; transition: .2s ease;
-    }
-    .nav-cta:hover, .button:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
-    .menu-button { display: none; border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 12px; color: var(--ink); font: inherit; }
-    .hero { padding: 88px 0 74px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: 60px; align-items: center; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .eyebrow:before { content: ""; width: 24px; height: 1px; background: currentColor; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 720px; margin: 19px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 7vw, 82px); line-height: .99; letter-spacing: -.065em; font-weight: 500; }
-    h1 span { color: var(--accent); }
-    .hero-copy { max-width: 620px; color: var(--muted); font-size: 17px; line-height: 1.85; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-    .button.secondary:hover { color: white; border-color: var(--accent); }
-    .availability { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: var(--muted); font-size: 12px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9b64; box-shadow: 0 0 0 4px #e1f0e6; }
-    .profile-card {
-      position: relative; padding: 27px; border: 1px solid var(--line); border-radius: 26px;
-      background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
-    }
-    .profile-card:before { content: ""; position: absolute; width: 190px; height: 190px; top: -110px; right: -80px; border: 1px solid #d9e9dd; border-radius: 50%; box-shadow: 0 0 0 24px #f5f9f5, 0 0 0 48px #fafcf9; }
-    .avatar {
-      position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 24px;
-      border-radius: 26px; color: white; background: var(--ink); font: 38px Georgia, serif; letter-spacing: -.08em;
-    }
-    .profile-card h2 { margin-bottom: 4px; font: 500 25px Georgia, serif; letter-spacing: -.04em; }
-    .profile-card .role { color: var(--muted); font-size: 13px; }
-    .profile-facts { display: grid; gap: 13px; padding-top: 20px; margin-top: 21px; border-top: 1px solid var(--line); }
-    .fact { display: flex; justify-content: space-between; gap: 18px; font-size: 12px; }
-    .fact span:first-child { color: var(--muted); }
-    .fact strong { text-align: right; font-weight: 700; }
-    .section { padding: 76px 0; }
-    .section.white { background: var(--surface); border-block: 1px solid var(--line); }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 34px; }
-    .section-kicker { margin-bottom: 9px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-    h2.section-title { margin: 0; font: 500 clamp(34px, 4vw, 48px)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
-    .section-intro { max-width: 420px; margin: 0; color: var(--muted); font-size: 13px; }
-    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; }
-    .about-text { color: var(--muted); font-size: 15px; }
-    .about-text strong { color: var(--ink); }
-    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .value { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
-    .value b { display: block; margin-bottom: 5px; font-size: 13px; }
-    .value span { color: var(--muted); font-size: 12px; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
-    .project {
-      min-height: 245px; display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line);
-      border-radius: var(--radius); background: var(--surface); transition: .2s ease;
-    }
-    .project:hover { transform: translateY(-4px); border-color: #bad4c2; box-shadow: var(--shadow); }
-    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 25px; }
-    .project-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--soft); color: var(--accent); font-size: 18px; font-weight: 800; }
-    .status { border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
-    .project h3 { margin-bottom: 8px; font: 500 24px Georgia, serif; letter-spacing: -.035em; }
-    .project p { margin-bottom: 19px; color: var(--muted); font-size: 13px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
-    .tag { padding: 5px 9px; border-radius: 7px; background: #f0f3ef; color: #53635a; font-size: 10px; font-weight: 700; }
-    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .skill { padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: white; }
-    .skill b { display: block; margin-bottom: 5px; font-size: 13px; }
-    .skill span { color: var(--muted); font-size: 11px; }
-    .learning-note { margin-top: 20px; padding: 17px 19px; border-radius: 14px; background: var(--soft); color: #3f6850; font-size: 12px; }
-    .journey { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .journey-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
-    .journey-card .label { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .journey-card h3 { margin: 9px 0 7px; font: 500 23px Georgia, serif; }
-    .journey-card p { margin: 0; color: var(--muted); font-size: 13px; }
-    .contact-panel { display: grid; grid-template-columns: 1.1fr .9fr; gap: 35px; align-items: center; padding: 36px; border-radius: 25px; background: var(--ink); color: white; }
-    .contact-panel h2 { margin: 0 0 12px; font: 500 clamp(34px, 4vw, 48px)/1.05 Georgia, serif; letter-spacing: -.05em; }
-    .contact-panel p { max-width: 470px; margin: 0; color: #c1ccc5; font-size: 13px; }
-    .contact-links { display: grid; gap: 10px; }
-    .contact-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; border: 1px solid #46534b; border-radius: 12px; color: white; font-size: 12px; font-weight: 700; }
-    .contact-link:hover { background: #273c30; border-color: #718b79; }
-    .contact-link span:last-child { color: #a7c7b1; }
-    .social-note { color: #aebbb2; font-size: 11px; }
-    footer { padding: 26px 0; color: var(--muted); font-size: 11px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
-    .footer-inner strong { color: var(--ink); }
-    @media (max-width: 800px) {
-      .hero-grid, .about-grid, .contact-panel { grid-template-columns: 1fr; }
-      .hero-grid { gap: 36px; }
-      .profile-card { max-width: 480px; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .section-head { align-items: start; flex-direction: column; }
-      .about-grid { gap: 25px; }
-    }
-    @media (max-width: 620px) {
-      .wrap { width: min(var(--width), calc(100% - 30px)); }
-      .nav { min-height: 66px; }
-      .menu-button { display: inline-flex; }
-      .nav-links {
-        position: absolute; top: 65px; left: 15px; right: 15px; display: none; flex-direction: column; align-items: stretch;
-        gap: 0; padding: 9px; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: var(--shadow);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 11px 12px; }
-      .nav-cta { display: none; }
-      .hero { padding: 62px 0 55px; }
-      h1 { font-size: clamp(46px, 14vw, 65px); }
-      .hero-copy { font-size: 15px; }
-      .section { padding: 58px 0; }
-      .project-grid, .journey { grid-template-columns: 1fr; }
-      .values { grid-template-columns: 1fr 1fr; }
-      .contact-panel { padding: 25px; }
-      .footer-inner { align-items: start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
+    @media(max-width:420px){.about-side{grid-template-columns:1fr 1fr}.skills-layout{grid-template-columns:1fr}.hero-actions .btn{flex:1}.project-body{padding:18px}.dash-stat b{font-size:17px}.visual-caption{font-size:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="Muhammad Farhan home">
-        <span class="brand-mark">MF</span><span>Muhammad Farhan</span>
+        <span class="brand-mark">MF</span><span>Muhammad Farhan<small>Student Developer</small></span>
       </a>
-      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#journey">Education</a>
-        <a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Education</a><a href="#contact">Contact</a>
       </nav>
-      <a class="nav-cta" href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+      <a class="nav-action" href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
     </div>
   </header>
 
@@ -185,132 +232,232 @@
     <section class="hero" id="home">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">Student developer · Pakistan</div>
-          <h1>Learning today.<br><span>Building for</span><br>tomorrow.</h1>
-          <p class="hero-copy">I'm Muhammad Farhan, an ICS student and aspiring software developer. I enjoy turning ideas into practical projects and learning through the process of building, testing, and improving software.</p>
+          <div class="eyebrow">ICS student · aspiring software developer</div>
+          <h1>Curious mind.<br><span class="line-two">Practical builds.</span><br>Real progress.</h1>
+          <p class="hero-copy">Hi, I'm <strong>Muhammad Farhan</strong> from Pakistan. I'm an ICS student who enjoys turning ideas into useful software—from machine-learning dashboards and business tools to full-stack applications and 3D driving experiences.</p>
           <div class="hero-actions">
-            <a class="button" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
-            <a class="button secondary" href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+            <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="btn btn-ghost" href="mailto:mf2363759@gmail.com">Contact me <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="availability"><span class="dot" aria-hidden="true"></span> Focused on learning, building, and growing</div>
+          <div class="social-inline">
+            <span>FIND ME</span>
+            <a href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://instagram.com/itx_farhan220" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@itx_farhan220" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+          <div class="available"><span class="pulse" aria-hidden="true"></span> Learning consistently · Building project by project</div>
         </div>
-        <aside class="profile-card" aria-label="Profile summary">
-          <div class="avatar" aria-hidden="true">MF</div>
-          <h2>Muhammad Farhan</h2>
-          <div class="role">Aspiring Software Developer</div>
-          <div class="profile-facts">
-            <div class="fact"><span>Based in</span><strong>Pakistan</strong></div>
-            <div class="fact"><span>Education</span><strong>Intermediate · ICS Physics</strong></div>
-            <div class="fact"><span>Interests</span><strong>Software · AI · 3D Games</strong></div>
-            <div class="fact"><span>GitHub</span><strong>@mf2363759-spec</strong></div>
+
+        <div class="hero-visual" aria-label="Preview of a data analytics dashboard">
+          <div class="visual-inner">
+            <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span class="window-title">FARHAN / PROJECT OVERVIEW</span><span>01 — 04</span></div>
+            <div class="dashboard">
+              <div class="dash-heading"><strong>Customer insights</strong><span>IBM TELCO SAMPLE</span></div>
+              <div class="dash-stats">
+                <div class="dash-stat"><small>TOTAL CUSTOMERS</small><b>7,043</b><em>Dataset</em></div>
+                <div class="dash-stat"><small>RETAINED</small><b>5,174</b><em>73.5%</em></div>
+                <div class="dash-stat"><small>CHURNED</small><b>1,869</b><em>26.5%</em></div>
+              </div>
+              <div class="chart-wrap">
+                <div class="chart-label"><span>Project dashboard preview</span><span>Customer analysis</span></div>
+                <div class="chart" aria-hidden="true"><span style="height:34%"></span><span style="height:48%"></span><span style="height:42%"></span><span style="height:66%"></span><span style="height:55%"></span><span style="height:82%"></span><span style="height:73%"></span><span style="height:94%"></span><span style="height:69%"></span><span style="height:86%"></span><span style="height:77%"></span><span style="height:100%"></span></div>
+              </div>
+              <div class="visual-bottom">
+                <div class="mini-tile"><small>BUILD FOCUS</small><b>Data → Insight</b></div>
+                <div class="mini-tile"><small>DEVELOPMENT</small><b>Learn by building</b></div>
+              </div>
+              <div class="visual-caption"><span>SELECTED WORK / PERSONAL PORTFOLIO</span><strong>MADE TO LEARN ↗</strong></div>
+            </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
-    <section class="section white" id="about">
+    <div class="quick-strip">
+      <div class="wrap quick-grid">
+        <div class="quick-item"><b>04</b><span>Featured projects</span></div>
+        <div class="quick-item"><b>ICS · Physics</b><span>Current study track</span></div>
+        <div class="quick-item"><b>Pakistan</b><span>Based in</span></div>
+        <div class="quick-item"><b>Build · Learn · Improve</b><span>My development approach</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-kicker">A little introduction</div><h2 class="section-title">About me</h2></div>
-          <p class="section-intro">A student journey shaped by curiosity, practice, and the motivation to create useful things.</p>
+          <div><div class="section-label">01 / Who I am</div><h2 class="section-title">A student with a builder's mindset.</h2></div>
+          <p class="section-intro">I'm building my foundation in computer science by working on practical ideas, learning new tools, and documenting what I create.</p>
         </div>
         <div class="about-grid">
-          <div class="about-text">
-            <p>I'm currently studying <strong>Intermediate (ICS – Physics)</strong> in Pakistan and developing my skills in software development. I like exploring how applications work—from interfaces and databases to data-driven tools and interactive 3D experiences.</p>
-            <p>My approach is simple: learn a concept, apply it in a real project, understand what can be improved, and keep moving forward. I'm building this portfolio to document that journey and make my work easier to explore.</p>
+          <div class="about-main">
+            <p>I'm currently studying <strong>Intermediate (ICS – Physics)</strong> in Pakistan. Alongside my studies, I spend time exploring software development, databases, data analysis, machine learning, cloud fundamentals, and interactive 3D applications.</p>
+            <p>I enjoy projects that solve real problems. That means understanding what a user needs, planning the features, building the interface and logic, testing the result, and improving it. My portfolio is a record of that learning journey—not a claim that I have mastered everything.</p>
           </div>
-          <div class="values">
-            <div class="value"><b>Build with purpose</b><span>Practical projects over empty claims.</span></div>
-            <div class="value"><b>Keep learning</b><span>Improve one skill at a time.</span></div>
-            <div class="value"><b>Document the work</b><span>Clear code, readme files, and demos.</span></div>
-            <div class="value"><b>Think globally</b><span>Prepare for future study and opportunities.</span></div>
+          <div class="about-side">
+            <div class="info-card"><span class="icon">01</span><b>Problem solving</b><span>Break ideas into clear, manageable steps.</span></div>
+            <div class="info-card"><span class="icon">02</span><b>Hands-on learning</b><span>Learn technologies by using them in projects.</span></div>
+            <div class="info-card"><span class="icon">03</span><b>Product thinking</b><span>Care about usability, reliability, and details.</span></div>
+            <div class="info-card"><span class="icon">04</span><b>Keep improving</b><span>Document progress and make each version better.</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="section alt" id="projects">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-kicker">Selected work</div><h2 class="section-title">Projects I'm building</h2></div>
-          <p class="section-intro">A selection of academic and personal projects. Public source-code links will be added as each project is prepared for release.</p>
+          <div><div class="section-label">02 / Selected work</div><h2 class="section-title">Projects with a purpose.</h2></div>
+          <p class="section-intro">A closer look at the applications and experiments I'm developing. Each project highlights a different part of software engineering.</p>
         </div>
+
         <div class="project-grid">
-          <article class="project">
-            <div class="project-top"><span class="project-icon">01</span><span class="status">Academic project</span></div>
-            <h3>Customer Churn Prediction</h3>
-            <p>An interactive machine-learning project exploring customer churn patterns and presenting model predictions through a dashboard.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Streamlit</span><span class="tag">Data Analysis</span></div>
+          <article class="project-card">
+            <div class="project-art art-churn">
+              <div class="art-window">
+                <div class="art-bar"><i></i><i></i><i></i></div>
+                <div class="art-content">
+                  <div class="art-head"><span>Customer Churn Dashboard</span><span class="art-chip">LIVE ANALYTICS</span></div>
+                  <div class="metric-row">
+                    <div class="metric"><small>CUSTOMERS</small><b>7,043</b></div>
+                    <div class="metric green"><small>RETAINED</small><b>5,174</b></div>
+                    <div class="metric"><small>CHURN</small><b>26.5%</b></div>
+                  </div>
+                  <div class="art-chart"><i style="height:35%"></i><i style="height:61%"></i><i style="height:48%"></i><i style="height:78%"></i><i style="height:57%"></i><i style="height:91%"></i><i style="height:68%"></i><i style="height:100%"></i><i style="height:74%"></i><i style="height:88%"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-number">PROJECT 01</span><span class="project-status">Academic · Completed</span></div>
+              <h3>Customer Churn Prediction</h3>
+              <p class="project-summary">A machine-learning and analytics dashboard built around the IBM Telco Customer Churn sample dataset. It helps explore customer behaviour, understand churn patterns, and review a prediction for an individual customer.</p>
+              <div class="detail-block"><span class="detail-label">The problem</span><p class="detail-text">Customer loss can be difficult to understand from raw tables. The project turns customer data into a more readable view so patterns and retention risks are easier to explore.</p></div>
+              <div class="detail-block"><span class="detail-label">What the project includes</span><p class="detail-text">An interactive Streamlit dashboard, customer-level analysis, churn-versus-retention views, and a live prediction workflow for entering customer details and viewing a model result.</p></div>
+              <div class="feature-list"><span class="feature">7,043 sample customers</span><span class="feature">1,869 churned</span><span class="feature">5,174 retained</span><span class="feature">26.5% churn rate</span></div>
+              <div class="tech-line"><span>Built with</span><b>Python</b><b>· Streamlit</b><b>· Data Analysis</b><b>· Machine Learning</b></div>
+              <div class="project-foot"><small>Punjab Board final-project work</small><span class="project-link">Project details ↗</span></div>
+            </div>
           </article>
-          <article class="project">
-            <div class="project-top"><span class="project-icon">02</span><span class="status">In development</span></div>
-            <h3>CollegeOS</h3>
-            <p>A college management system concept designed to organize academic workflows for administrators, teachers, and students.</p>
-            <div class="tags"><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">Full Stack</span></div>
+
+          <article class="project-card">
+            <div class="project-art art-college">
+              <div class="art-window">
+                <div class="art-bar"><i></i><i></i><i></i></div>
+                <div class="art-content">
+                  <div class="art-head"><span>CollegeOS / Dashboard</span><span class="art-chip">ACADEMIC ERP</span></div>
+                  <div class="college-layout">
+                    <div class="college-side"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="college-main">
+                      <div class="metric-row"><div class="metric"><small>STUDENTS</small><b>Users</b></div><div class="metric"><small>CLASSES</small><b>Academics</b></div><div class="metric green"><small>ACCESS</small><b>Roles</b></div></div>
+                      <div class="college-list"><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-number">PROJECT 02</span><span class="project-status">Full-stack · Built</span></div>
+              <h3>CollegeOS</h3>
+              <p class="project-summary">A college management system designed to bring academic workflows into one role-based platform. It focuses on clear access for administrators, teachers, and students instead of a one-size-fits-all interface.</p>
+              <div class="detail-block"><span class="detail-label">The problem</span><p class="detail-text">College operations involve different people and permissions. CollegeOS structures the experience around three roles so each user can work within the tools relevant to them.</p></div>
+              <div class="detail-block"><span class="detail-label">Architecture & implementation</span><p class="detail-text">Built with Next.js and Supabase. The project build includes 33 pages, 57 tables with Row Level Security, 6 API routes, and 8 server actions.</p></div>
+              <div class="feature-list"><span class="feature">Super Admin</span><span class="feature">Teacher</span><span class="feature">Student</span><span class="feature">Role-based access</span></div>
+              <div class="tech-line"><span>Built with</span><b>Next.js</b><b>· Supabase</b><b>· TypeScript</b><b>· PostgreSQL</b></div>
+              <div class="project-foot"><small>Role-based academic management</small><span class="project-link">Project details ↗</span></div>
+            </div>
           </article>
-          <article class="project">
-            <div class="project-top"><span class="project-icon">03</span><span class="status">In development</span></div>
-            <h3>REVora</h3>
-            <p>A browser-based 3D driving game focused on vehicle handling, immersive roads, and an open-world driving experience.</p>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Vite</span><span class="tag">3D Game Development</span></div>
+
+          <article class="project-card">
+            <div class="project-art art-game">
+              <div class="road-scene" aria-hidden="true"><div class="sky-glow"></div><div class="road"></div><div class="road-line"></div><div class="car-shape"><i class="car-wheel left"></i><i class="car-wheel right"></i></div><div class="game-hud"><span>REVORA / DRIVE</span><span>ENGINE ONLINE</span></div></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-number">PROJECT 03</span><span class="project-status">Game development · In progress</span></div>
+              <h3>REVora</h3>
+              <p class="project-summary">A browser-based 3D driving game focused on the feel of driving, vehicle handling, and an immersive road environment. The goal is to build a polished experience that can run on desktop and move towards mobile support.</p>
+              <div class="detail-block"><span class="detail-label">What I'm developing</span><p class="detail-text">Vehicle models and 3D assets, driving physics, automatic gear changes, road and environment improvements, and responsive game controls. The project is being improved iteratively with performance in mind.</p></div>
+              <div class="detail-block"><span class="detail-label">Engineering focus</span><p class="detail-text">Balancing visual quality with frame rate, tuning vehicle behaviour, integrating 3D models, and refining the driving experience across different devices.</p></div>
+              <div class="feature-list"><span class="feature">3D vehicles</span><span class="feature">Driving physics</span><span class="feature">Automatic gearbox</span><span class="feature">Open-world direction</span></div>
+              <div class="tech-line"><span>Built with</span><b>JavaScript</b><b>· Vite</b><b>· WebGL / 3D assets</b></div>
+              <div class="project-foot"><small>Original game project</small><span class="project-link">Development in progress</span></div>
+            </div>
           </article>
-          <article class="project">
-            <div class="project-top"><span class="project-icon">04</span><span class="status">In development</span></div>
-            <h3>OpenPOS</h3>
-            <p>A point-of-sale system concept for everyday store operations, product management, and organized sales workflows.</p>
-            <div class="tags"><span class="tag">Web Development</span><span class="tag">Database</span><span class="tag">Business Software</span></div>
+
+          <article class="project-card">
+            <div class="project-art art-pos">
+              <div class="art-window">
+                <div class="art-bar"><i></i><i></i><i></i></div>
+                <div class="art-content">
+                  <div class="art-head"><span>OpenPOS / Store terminal</span><span class="art-chip">POINT OF SALE</span></div>
+                  <div class="pos-layout">
+                    <div class="pos-products"><div class="pos-product"><i></i><b>Product A</b></div><div class="pos-product"><i></i><b>Product B</b></div><div class="pos-product"><i></i><b>Product C</b></div><div class="pos-product"><i></i><b>Product D</b></div></div>
+                    <div class="pos-cart"><i></i><i></i><i></i><i></i><div class="pos-total">TOTAL · PKR</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-number">PROJECT 04</span><span class="project-status">Business software · In progress</span></div>
+              <h3>OpenPOS</h3>
+              <p class="project-summary">A point-of-sale system project for day-to-day store operations. The focus is on making product and sales workflows practical while keeping each store's data separated and synchronized reliably.</p>
+              <div class="detail-block"><span class="detail-label">What it is designed to handle</span><p class="detail-text">Store-oriented product management, sales and checkout workflows, receipt output, and connected data between supported clients. The project is being refined around reliable store-level separation.</p></div>
+              <div class="detail-block"><span class="detail-label">Engineering focus</span><p class="detail-text">Store ID isolation, synchronization behaviour, and a consistent experience across desktop and mobile-sized screens.</p></div>
+              <div class="feature-list"><span class="feature">Multi-store focus</span><span class="feature">Sales workflow</span><span class="feature">Receipt design</span><span class="feature">Data synchronization</span></div>
+              <div class="tech-line"><span>Built with</span><b>Web technologies</b><b>· Supabase</b><b>· Database integration</b></div>
+              <div class="project-foot"><small>Project preview</small><a class="project-link" href="https://openpos.edgeone.dev" target="_blank" rel="noopener noreferrer">OpenPOS website ↗</a></div>
+            </div>
           </article>
         </div>
+        <p class="closing-note">Project descriptions reflect the work and development status described here. Public source-code repositories will be linked as each project is reviewed and published.</p>
       </div>
     </section>
 
-    <section class="section white" id="skills">
+    <section class="section" id="skills">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-kicker">Tools & interests</div><h2 class="section-title">Technologies I explore</h2></div>
-          <p class="section-intro">A growing toolkit based on technologies used or explored in my learning and projects.</p>
+          <div><div class="section-label">03 / My toolkit</div><h2 class="section-title">Technologies I work with.</h2></div>
+          <p class="section-intro">A practical, growing toolkit. I keep learning these technologies through coursework and hands-on projects.</p>
         </div>
-        <div class="skills-grid">
-          <div class="skill"><b>Python</b><span>Programming · Data</span></div>
-          <div class="skill"><b>JavaScript</b><span>Web · Interactive apps</span></div>
-          <div class="skill"><b>TypeScript</b><span>Typed application code</span></div>
-          <div class="skill"><b>HTML & CSS</b><span>Responsive interfaces</span></div>
-          <div class="skill"><b>React / Next.js</b><span>Frontend · Full stack</span></div>
-          <div class="skill"><b>Streamlit</b><span>Data applications</span></div>
-          <div class="skill"><b>Supabase</b><span>Backend · Database</span></div>
-          <div class="skill"><b>Git & GitHub</b><span>Version control</span></div>
+        <div class="skills-layout">
+          <div class="skill-group"><h3>Programming & web</h3><div class="skill-tags"><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>HTML</span><span>CSS</span></div></div>
+          <div class="skill-group"><h3>Frameworks & apps</h3><div class="skill-tags"><span>React</span><span>Next.js</span><span>Streamlit</span><span>Vite</span></div></div>
+          <div class="skill-group"><h3>Backend & data</h3><div class="skill-tags"><span>Supabase</span><span>PostgreSQL</span><span>SQL</span><span>Data Analysis</span></div></div>
+          <div class="skill-group"><h3>Machine learning</h3><div class="skill-tags"><span>Prediction workflows</span><span>Data preparation</span><span>Model evaluation</span></div></div>
+          <div class="skill-group"><h3>Tools & workflow</h3><div class="skill-tags"><span>Git</span><span>GitHub</span><span>PowerShell</span><span>VS Code</span></div></div>
+          <div class="skill-group"><h3>Areas I'm exploring</h3><div class="skill-tags"><span>Cloud fundamentals</span><span>3D development</span><span>API integration</span><span>Responsive design</span></div></div>
         </div>
-        <div class="learning-note">This is a learning-in-progress list, not a claim of expert-level proficiency in every technology.</div>
+        <div class="learning-bar"><div><b>Always learning, always improving.</b><span>Skills listed here reflect technologies I have used or explored, not expert-level claims.</span></div><span class="learning-tag">IN PROGRESS</span></div>
       </div>
     </section>
 
-    <section class="section" id="journey">
+    <section class="section alt" id="journey">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-kicker">My direction</div><h2 class="section-title">Education & goals</h2></div>
-          <p class="section-intro">Building a strong foundation for future opportunities in technology.</p>
+          <div><div class="section-label">04 / The journey</div><h2 class="section-title">Where I'm heading.</h2></div>
+          <p class="section-intro">Strengthening my academic foundation while preparing for future opportunities in software and technology.</p>
         </div>
-        <div class="journey">
-          <article class="journey-card"><div class="label">Current education</div><h3>Intermediate · ICS Physics</h3><p>Studying computer science alongside mathematics and physics while developing practical programming skills.</p></article>
-          <article class="journey-card"><div class="label">Long-term direction</div><h3>Software development</h3><p>Grow into a capable developer, contribute to meaningful projects, and pursue further learning and international opportunities.</p></article>
+        <div class="journey-grid">
+          <article class="journey-card"><span class="journey-mark">ED</span><div><small>Current education</small><h3>Intermediate · ICS Physics</h3><p>Studying computer science alongside mathematics and physics, while applying concepts through personal and academic projects.</p></div></article>
+          <article class="journey-card"><span class="journey-mark">01</span><div><small>Current focus</small><h3>Become a stronger developer</h3><p>Improve programming fundamentals, write cleaner code, understand databases, and build complete applications.</p></div></article>
+          <article class="journey-card"><span class="journey-mark">02</span><div><small>Next milestones</small><h3>Open source & collaboration</h3><p>Publish well-documented projects, learn collaborative Git workflows, and contribute to beginner-friendly open-source work.</p></div></article>
+          <article class="journey-card"><span class="journey-mark">03</span><div><small>Long-term goal</small><h3>Higher education & global opportunities</h3><p>Continue my education, build a credible project portfolio, and work towards international study and internship opportunities.</p></div></article>
         </div>
       </div>
     </section>
 
-    <section class="section white" id="contact">
+    <section class="section" id="contact">
       <div class="wrap">
         <div class="contact-panel">
-          <div>
-            <div class="section-kicker" style="color:#9bc9a9">Get in touch</div>
-            <h2>Let's connect<br>and learn together.</h2>
-            <p>Interested in a project, collaboration, or learning opportunity? GitHub is the best place to explore my work and reach me for now. Email and social links will be added after I confirm the correct public profiles.</p>
+          <div class="contact-copy">
+            <div class="section-label">05 / Get in touch</div>
+            <h2>Have an idea?<br>Let's connect.</h2>
+            <p>I'm open to connecting with fellow students, developers, mentors, and people working on interesting projects. Email is the best way to reach me.</p>
+            <div class="closing-note">Thanks for visiting my portfolio. Every project here is part of a bigger learning journey.</div>
           </div>
-          <div class="contact-links">
-            <a class="contact-link" href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>Visit profile ↗</span></a>
-            <div class="contact-link" aria-label="Email link to be added"><span>Email</span><span>To be added</span></div>
-            <div class="contact-link" aria-label="Instagram link to be added"><span>Instagram</span><span>To be added</span></div>
-            <div class="contact-link" aria-label="TikTok link to be added"><span>TikTok</span><span>To be added</span></div>
-            <div class="social-note">Public contact details will be added once confirmed.</div>
+          <div class="contact-list">
+            <a class="contact-item" href="mailto:mf2363759@gmail.com"><span class="contact-left"><span class="contact-icon">@</span><span><b>Email</b><small>mf2363759@gmail.com</small></span></span><span class="contact-arrow">↗</span></a>
+            <a class="contact-item" href="https://github.com/mf2363759-spec" target="_blank" rel="noopener noreferrer"><span class="contact-left"><span class="contact-icon">GH</span><span><b>GitHub</b><small>github.com/mf2363759-spec</small></span></span><span class="contact-arrow">↗</span></a>
+            <a class="contact-item" href="https://instagram.com/itx_farhan220" target="_blank" rel="noopener noreferrer"><span class="contact-left"><span class="contact-icon">IG</span><span><b>Instagram</b><small>@itx_farhan220</small></span></span><span class="contact-arrow">↗</span></a>
+            <a class="contact-item" href="https://www.tiktok.com/@itx_farhan220" target="_blank" rel="noopener noreferrer"><span class="contact-left"><span class="contact-icon">TT</span><span><b>TikTok</b><small>@itx_farhan220</small></span></span><span class="contact-arrow">↗</span></a>
           </div>
         </div>
       </div>
@@ -319,20 +466,20 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>© <span id="year">2026</span> <strong>Muhammad Farhan</strong>. Built with care.</span>
-      <a href="#home">Back to top ↑</a>
+      <span>© <span id="year">2026</span> <strong>Muhammad Farhan</strong> · Designed and built with care.</span>
+      <a class="back-top" href="#home">Back to top ↑</a>
     </div>
   </footer>
   <script>
-    const menuButton = document.getElementById('menuButton');
+    const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
-    menuButton.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(open));
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
     });
     navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-expanded', 'false');
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
