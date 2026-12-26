@@ -55,6 +55,20 @@
     .available{display:inline-flex;align-items:center;gap:8px;margin-top:27px;color:#aab7ad;font-size:11px}
     .pulse{width:8px;height:8px;border-radius:50%;background:#a9e66a;box-shadow:0 0 0 5px rgba(169,230,106,.12)}
     .hero-visual{position:relative;padding:16px;border:1px solid rgba(211,237,211,.16);border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));box-shadow:var(--shadow);transform:rotate(1deg)}
+    .hero-photo-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:100%;padding:18px 26px}
+    .hero-photo{position:relative;width:min(100%,360px);aspect-ratio:420/746;overflow:hidden;border:1px solid rgba(220,240,222,.25);border-radius:26px;background:#17211d;box-shadow:0 30px 80px rgba(0,0,0,.42);transform:rotate(1deg)}
+    .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+    .hero-photo:after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(5,10,8,.12) 34%,rgba(5,10,8,.86) 100%);pointer-events:none}
+    .photo-stamp{position:absolute;z-index:2;top:15px;left:15px;padding:7px 10px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(8,14,11,.55);color:#f3f7ed;font-size:8px;font-weight:900;letter-spacing:.12em;backdrop-filter:blur(12px)}
+    .photo-caption{position:absolute;z-index:2;left:20px;right:20px;bottom:18px}
+    .photo-caption small{display:block;margin-bottom:5px;color:var(--lime);font-size:8px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    .photo-caption b{display:block;color:#fff;font-size:24px;line-height:1.1;letter-spacing:-.055em}
+    .photo-caption span{display:block;margin-top:6px;color:#d4ddd4;font-size:9px}
+    .photo-float{position:absolute;z-index:3;padding:12px 14px;border:1px solid rgba(218,239,217,.18);border-radius:13px;background:rgba(15,25,20,.92);box-shadow:0 14px 35px rgba(0,0,0,.3);backdrop-filter:blur(14px)}
+    .photo-float.top{top:18%;left:-4px}
+    .photo-float.bottom{right:-3px;bottom:20%}
+    .photo-float small{display:block;color:#8fa095;font-size:7px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .photo-float strong{display:block;margin-top:3px;color:var(--lime);font-size:11px}
     .visual-inner{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#0d1512}
     .window-top{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);color:#85948a;font-size:10px}
     .window-dots{display:flex;gap:5px}.window-dots i{width:6px;height:6px;border-radius:50%;background:#53645a}
@@ -248,29 +262,15 @@
           <div class="available"><span class="pulse" aria-hidden="true"></span> Learning consistently · Building project by project</div>
         </div>
 
-        <div class="hero-visual" aria-label="Preview of a data analytics dashboard">
-          <div class="visual-inner">
-            <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span class="window-title">FARHAN / PROJECT OVERVIEW</span><span>01 — 04</span></div>
-            <div class="dashboard">
-              <div class="dash-heading"><strong>Customer insights</strong><span>IBM TELCO SAMPLE</span></div>
-              <div class="dash-stats">
-                <div class="dash-stat"><small>TOTAL CUSTOMERS</small><b>7,043</b><em>Dataset</em></div>
-                <div class="dash-stat"><small>RETAINED</small><b>5,174</b><em>73.5%</em></div>
-                <div class="dash-stat"><small>CHURNED</small><b>1,869</b><em>26.5%</em></div>
-              </div>
-              <div class="chart-wrap">
-                <div class="chart-label"><span>Project dashboard preview</span><span>Customer analysis</span></div>
-                <div class="chart" aria-hidden="true"><span style="height:34%"></span><span style="height:48%"></span><span style="height:42%"></span><span style="height:66%"></span><span style="height:55%"></span><span style="height:82%"></span><span style="height:73%"></span><span style="height:94%"></span><span style="height:69%"></span><span style="height:86%"></span><span style="height:77%"></span><span style="height:100%"></span></div>
-              </div>
-              <div class="visual-bottom">
-                <div class="mini-tile"><small>BUILD FOCUS</small><b>Data → Insight</b></div>
-                <div class="mini-tile"><small>DEVELOPMENT</small><b>Learn by building</b></div>
-              </div>
-              <div class="visual-caption"><span>SELECTED WORK / PERSONAL PORTFOLIO</span><strong>MADE TO LEARN ↗</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
+        <div class="hero-photo-wrap" aria-label="Portrait of Muhammad Farhan">
+          <div class="photo-float top"><small>Currently studying</small><strong>ICS · Physics</strong></div>
+          <figure class="hero-photo">
+            <img src="assets/farhan-profile.webp" alt="Muhammad Farhan wearing a navy blue double-breasted suit and sunglasses, taking a mirror selfie in a café" width="420" height="746" fetchpriority="high">
+            <span class="photo-stamp">MUHAMMAD FARHAN · PORTFOLIO</span>
+            <figcaption class="photo-caption"><small>Student developer</small><b>Muhammad Farhan</b><span>Learning, building, and improving — one project at a time.</span></figcaption>
+          </figure>
+          <div class="photo-float bottom"><small>Building in</small><strong>Software · AI · 3D</strong></div>
+        </div>      </div>
     </section>
 
     <div class="quick-strip">
